@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f3e8">
+  <meta name="description" content="Celebre conosco o casamento de Vitor e Dani.">
+  <title>Casamento Vitor e Dani</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f2f3e8;
+      --sage: #e9ecd8;
+      --green: #355b25;
+      --green-dark: #203b2e;
+      --ink: #2d4938;
+      --muted: #65756a;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: white; font: 15px/1.65 var(--sans); }
+    a { color: inherit; }
+    .site-header {
+      min-height: 170px;
+      padding: 16px 24px 14px;
+      background: var(--paper);
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      min-height: 65px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      color: #355b25;
+      text-decoration: none;
+    }
+    .brand img { width: 72px; height: 72px; object-fit: contain; }
+    .brand-title { display: grid; gap: 3px; text-align: left; }
+    .brand-title strong { font: 500 2rem/.95 var(--serif); }
+    .brand-title small { color: #92733b; font: 600 .55rem/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px clamp(17px, 2.5vw, 34px);
+      margin: 8px auto 0;
+    }
+    .nav a {
+      padding: 5px 0;
+      color: #29472b;
+      font-size: .72rem;
+      text-decoration: none;
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 500px;
+      place-items: center;
+      padding: 30px 20px;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(rgba(15, 25, 16, .20), rgba(15, 25, 16, .27)),
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=88") center 58% / cover,
+        #56634b;
+      text-align: center;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255,255,255,.42);
+      content: "";
+      pointer-events: none;
+    }
+    .hero > div { position: relative; z-index: 1; }
+    .hero h1 {
+      max-width: 760px;
+      margin: 0 auto;
+      color: white;
+      font: 500 clamp(3.2rem, 10vw, 6.4rem)/.9 var(--serif);
+      letter-spacing: -.025em;
+      text-shadow: 0 2px 14px #0005;
+    }
+    .hero h1 span { color: #e5d2a3; font-style: italic; }
+    .hero p { margin: 20px 0 20px; font: 500 clamp(1.05rem, 2.4vw, 1.45rem) var(--serif); }
+    .button {
+      display: inline-flex;
+      width: 190px;
+      min-height: 48px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 0;
+      color: white;
+      background: var(--green);
+      font: 600 .74rem var(--sans);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .button:hover { background: #29481d; }
+    .button:focus-visible, .outline-link:focus-visible, .nav a:focus-visible, .music-toggle:focus-visible {
+      outline: 3px solid #c69b33;
+      outline-offset: 3px;
+    }
+    .music-toggle {
+      position: fixed;
+      z-index: 4;
+      right: 18px;
+      bottom: 18px;
+      display: inline-flex;
+      width: 56px;
+      height: 56px;
+      min-height: 56px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid #c3cfb5;
+      border-radius: 0;
+      color: white;
+      background: var(--green);
+      box-shadow: 0 5px 18px #17260c40;
+      font: 600 .74rem var(--sans);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .music-toggle span:first-child { font-size: 1.5rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .welcome {
+      display: grid;
+      grid-template-columns: minmax(140px, 200px) minmax(0, 520px);
+      justify-content: center;
+      align-items: center;
+      gap: clamp(22px, 5vw, 60px);
+      min-height: 320px;
+      padding: 50px 24px;
+      background: var(--paper);
+    }
+    .welcome-jesus { display: block; width: 100%; max-height: 270px; filter: drop-shadow(0 10px 12px rgba(49,67,39,.12)); }
+    .welcome-inner { width: 100%; }
+    h2, h3 { font-family: var(--serif); font-weight: 500; }
+    .welcome h2 { margin: 0; color: #2f5038; font-size: 2.15rem; line-height: 1.02; }
+    .welcome p { margin: 14px 0 0; color: var(--muted); font-size: .84rem; }
+    .welcome-verse { margin: 18px 0 0; padding-left: 17px; border-left: 2px solid #b99b62; }
+    .welcome-verse p { margin: 0; color: #405d45; font: italic 1.22rem/1.35 var(--serif); }
+    .welcome-verse cite { display: block; margin-top: 9px; color: #92733b; font: 600 .68rem/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+    .details { padding: 74px 24px 72px; background: var(--sage); }
+    .details-inner { width: min(100%, 800px); margin: 0 auto; }
+    .details h2 { margin: 0; color: #36582a; font-size: 2.35rem; line-height: 1.05; }
+    .details h2::after, .section-heading::after {
+      display: block;
+      width: 48px;
+      height: 2px;
+      margin: 14px auto 0;
+      background: #b99b62;
+      content: "";
+    }
+    .details h2::after { margin: 14px 0 0; }
+    .details-intro { margin: 12px 0 34px; color: var(--muted); font-size: .84rem; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 24px; }
+    .detail-grid article {
+      display: flex;
+      min-height: 315px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px 18px;
+      border: 1px solid #dfe4d2;
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 8px 24px rgba(38,57,38,.06);
+    }
+    .detail-icon {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 14px;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      font-size: .73rem;
+    }
+    .detail-grid h3 { max-width: 205px; margin: 0 0 10px; color: #36582a; font-size: 1.55rem; line-height: 1.02; }
+    .detail-grid p { flex: 1; min-height: 82px; margin: 0 0 20px; color: var(--muted); font-size: .82rem; }
+    .outline-link {
+      display: inline-flex;
+      width: 190px;
+      max-width: 100%;
+      min-height: 48px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      border: 1px solid var(--green);
+      border-radius: 0;
+      color: var(--green-dark);
+      font-size: .74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .gallery { position: relative; padding: 74px 24px 78px; background: linear-gradient(180deg, #f8f6ef, #f1f2e7); }
+    .section-inner { width: min(100%, 900px); margin: 0 auto; }
+    .section-heading { margin: 0; color: #36582a; font-size: 2.35rem; line-height: 1.05; text-align: center; }
+    .section-intro { margin: 12px auto 30px; color: var(--muted); font-size: .84rem; text-align: center; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .photo-slot {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid #e1e2d5;
+      background: white;
+      box-shadow: 0 8px 24px rgba(38,57,38,.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .photo-slot:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(38,57,38,.14); }
+    .photo-slot img { display: block; width: 100%; height: 220px; object-fit: cover; }
+    .photo-slot figcaption { padding: 13px 15px; color: #65756a; font: 500 .78rem var(--sans); }
+    .prepare { display: grid; grid-template-columns: 1fr 1fr; min-height: 300px; background: var(--paper); }
+    .prepare-copy { align-self: center; max-width: 420px; margin: 0 auto; padding: 34px 22px; }
+    .prepare h2 { margin: 0 0 12px; color: #36582a; font-size: 2.2rem; line-height: 1.02; }
+    .prepare p { margin: 0 0 18px; color: var(--muted); font-size: .84rem; }
+    .prepare-photo {
+      min-height: 300px;
+      background: url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1100&q=85") center / cover,
+        #c6cbbb;
+    }
+    .gifts { padding: 74px 24px 78px; background: white; }
+    .gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+    .gift-card { display: flex; min-width: 0; min-height: 330px; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid #dfe4d2; background: #fcfcf7; box-shadow: 0 5px 18px rgba(38,57,38,.06); transition: transform .2s ease, box-shadow .2s ease; }
+    .gift-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(38,57,38,.13); }
+    .gift-image { display: block; width: 100%; height: 175px; object-fit: cover; background: #e6e9db; }
+    .gift-body { display: flex; flex: 1; flex-direction: column; padding: 17px; }
+    .gift-card h3 { margin: 0; color: #36582a; font-size: 1.42rem; line-height: 1.02; }
+    .gift-card p { margin: 10px 0 16px; color: #64715e; font-size: .82rem; }
+    .gift-bottom { display: flex; align-items: flex-start; flex-direction: column; gap: 10px; margin-top: auto; }
+    .gift-bottom .button { width: 190px; }
+    .gift-price { color: #36582a; font-size: .8rem; font-weight: 700; }
+    .contact { display: grid; min-height: 250px; place-items: center; color: white; background: var(--green-dark); text-align: center; }
+    .contact-copy { width: min(100% - 32px, 480px); padding: 36px 0; }
+    .contact h2 { margin: 0 0 10px; font-size: 1.8rem; line-height: 1.05; }
+    .contact-copy p { color: #e1e9d8; font-size: .84rem; }
+    .contact address { font-size: .78rem; font-style: normal; }
+    footer { padding: 14px; color: #dfe8d5; background: var(--green-dark); font-size: .65rem; text-align: center; }
+    .modal {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      overflow-y: auto;
+      place-items: center;
+      padding: 18px;
+      background: #10180fc9;
+    }
+    .modal[hidden] { display: none; }
+    .modal-card { width: min(100%, 430px); padding: 25px; background: var(--paper); box-shadow: 0 12px 40px #0004; }
+    .modal-card h2 { margin: 0; color: #36582a; font-size: 1.8rem; }
+    .modal-card p { color: #596552; font-size: .78rem; }
+    .payment-options { display: grid; gap: 10px; margin-top: 18px; }
+    .payment-option { padding: 14px; border: 1px solid #d6ddc9; background: white; }
+    .payment-option h3 { margin: 0; color: #36582a; font-size: 1.25rem; }
+    .payment-option p { margin: 5px 0 10px; }
+    .pix-value { overflow-wrap: anywhere; padding: 8px; background: #f2f3e8; font-size: .75rem; }
+    .modal-close { margin-top: 16px; padding: 7px 12px; border: 1px solid var(--green); color: var(--green-dark); background: transparent; cursor: pointer; }
+    @media (max-width: 800px) {
+      .gift-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-grid p { min-height: 0; }
+    }
+    @media (max-width: 650px) {
+      .site-header { padding-inline: 14px; }
+      .nav { gap: 8px 20px; }
+      .hero { min-height: 390px; }
+      .detail-grid { gap: 22px; }
+      .detail-grid p { min-height: 90px; }
+      .photo-grid { grid-template-columns: 1fr; gap: 18px; }
+      .photo-slot img { height: 230px; }
+      .prepare { grid-template-columns: 1fr; }
+      .prepare-copy { width: min(100%, 480px); }
+      .prepare-photo { min-height: 205px; }
+      .gift-grid { gap: 18px; }
+      .contact-copy { width: min(100% - 36px, 480px); padding: 32px 0; }
+    }
+    @media (max-width: 540px) {
+      .welcome { grid-template-columns: 1fr; gap: 16px; padding: 40px 24px; }
+      .welcome-jesus { width: min(180px, 60vw); justify-self: center; }
+      .welcome-inner { width: min(100%, 470px); margin: 0 auto; }
+    }
+    @media (max-width: 540px) {
+      .gift-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 390px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 22px; }
+      .detail-grid p { min-height: 0; }
+      .music-toggle { right: 12px; bottom: 12px; }
+      .brand img { width: 58px; height: 58px; }
+      .brand-title strong { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Casamento Vitor e Dani, início">
+      <img src="assets/logo.svg" alt="">
+      <span class="brand-title">
+        <strong>Vitor <span>&amp;</span> Dani</strong>
+        <small>Nosso casamento</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#inicio">Lar</a>
+      <a href="#detalhes">Horário e localização</a>
+      <a href="#galeria">Galeria de fotos</a>
+      <a href="#presentes">Lista de casamento e desejos</a>
+      <a href="#contato">Perguntas e respostas</a>
+    </nav>
+  </header>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Tocar música">
+    <span aria-hidden="true">♫</span>
+    <span class="sr-only" id="musicLabel">Tocar música</span>
+  </button>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <h1>Vitor <span>&amp;</span> Dani</h1>
+        <p>Um amor abençoado, uma vida inteira juntos.</p>
+        <a class="button" href="#detalhes">Veja os detalhes do grande dia</a>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <img class="welcome-jesus" src="assets/jesus-coracao.png" alt="Jesus segurando um coração, com um círculo verde suave ao fundo">
+      <div class="welcome-inner">
+        <h2>Um caminho compartilhado<br>na fé</h2>
+        <blockquote class="welcome-verse">
+          <p>“O meu amado é meu, e eu sou dele.”</p>
+          <cite>Cantares 2:16</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="details" id="detalhes">
+      <div class="details-inner">
+        <h2>Tudo sobre o nosso grande dia</h2>
+        <p class="details-intro">Aqui você encontrará os detalhes importantes sobre nossa celebração na Rua das Quaresmas, 1800, e algumas lembranças para compartilhar.</p>
+        <div class="detail-grid">
+          <article>
+            <span class="detail-icon" aria-hidden="true">⌖</span>
+            <h3>Horário e localização</h3>
+            <p>A cerimônia começa às 14 horas. Esperamos você na Rua das Quaresmas, 1800.</p>
+            <a class="outline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Quaresmas%2C%201800" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+          </article>
+          <article>
+            <span class="detail-icon" aria-hidden="true">▣</span>
+            <h3>Momentos lindos</h3>
+            <p>Deixamos um espaço para três fotos especiais da nossa jornada.</p>
+            <a class="outline-link" href="#galeria">Ver galeria de fotos</a>
+          </article>
+          <article>
+            <span class="detail-icon" aria-hidden="true">♡</span>
+            <h3>Nossos desejos</h3>
+            <p>Escolha um presente divertido para celebrar com a gente.</p>
+            <a class="outline-link" href="#presentes">Ver lista de desejos</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+      <div class="section-inner">
+        <h2 class="section-heading">Galeria de fotos</h2>
+        <p class="section-intro">Fotos ilustrativas por enquanto — troque por lembranças de vocês.</p>
+        <div class="photo-grid">
+          <figure class="photo-slot">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Mãos dadas em um momento romântico" loading="lazy">
+            <figcaption>Um momento para guardar</figcaption>
+          </figure>
+          <figure class="photo-slot">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Celebração de casamento com luzes" loading="lazy">
+            <figcaption>Um dia especial</figcaption>
+          </figure>
+          <figure class="photo-slot">
+            <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Flores em uma celebração de casamento" loading="lazy">
+            <figcaption>Detalhes cheios de carinho</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="prepare" id="contato">
+      <div class="prepare-copy">
+        <h2>Prepare-se para comemorar!</h2>
+        <p>Nosso grande dia será às 14 horas, na Rua das Quaresmas, 1800. Se tiver alguma dúvida, entre em contato conosco.</p>
+        <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Quaresmas%2C%201800" target="_blank" rel="noopener noreferrer">Veja o endereço e horário</a>
+      </div>
+      <div class="prepare-photo" role="img" aria-label="Decoração de casamento com flores e velas"></div>
+    </section>
+
+    <section class="gifts" id="presentes">
+      <div class="section-inner">
+        <h2 class="section-heading">Lista de desejos</h2>
+        <p class="section-intro">Presentes simbólicos para começar essa nova etapa com bom humor.</p>
+        <div class="gift-grid" id="giftGrid"></div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="contact-copy">
+        <h2>Esperamos você!</h2>
+        <p>Vai ser muito especial celebrar esse momento ao seu lado. Em caso de dúvidas, fale com a gente.</p>
+        <address><strong>Local da celebração:</strong><br>Rua das Quaresmas, 1800<br><strong>Horário:</strong> 14 horas</address>
+      </div>
+    </section>
+  </main>
+  <footer>Com carinho, Vitor e Dani</footer>
+
+  <div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle" hidden>
+    <div class="modal-card">
+      <h2 id="paymentTitle">Escolha como presentear</h2>
+      <p id="selectedGift"></p>
+      <div class="payment-options">
+        <section class="payment-option">
+          <h3>PIX</h3>
+          <p id="pixMessage">A chave PIX será informada em breve.</p>
+          <div class="pix-value" id="pixValue" hidden></div>
+          <button class="button" id="copyPix" type="button" hidden>Copiar chave PIX</button>
+        </section>
+        <section class="payment-option">
+          <h3>Cartão de crédito ou débito</h3>
+          <p id="cardMessage">Configure o checkout seguro do seu provedor. Os dados do cartão serão informados lá, não neste site.</p>
+          <a class="button" id="cardCheckout" href="" target="_blank" rel="noopener noreferrer" hidden>Ir para pagamento seguro</a>
+        </section>
+      </div>
+      <button class="modal-close" id="closePayment" type="button">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // Preencha a chave PIX e os links HTTPS de checkout do provedor. Nunca colete dados de cartão neste site.
+    const PIX_KEY = "";
+    const gifts = [
+      { name: "Uma cueca nova", description: "Para renovar o guarda-roupa do noivo.", price: 200, image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" },
+      { name: "Vale para o noivo lavar a louça", description: "Uma folga merecida da pia para a noiva.", price: 100, image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" },
+      { name: "Vale-presente", description: "Um presente livre para ajudar os noivos.", price: 50, image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" },
+      { name: 'Cota "sim, querida, você tem razão"', description: "Um investimento na harmonia do casal.", price: 70, image: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" },
+      { name: "Taxa de paciência com a TPM da noiva", description: "Inclui chocolate e muito carinho.", price: 180, image: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" }
+    ];
+
+    const formatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const giftGrid = document.querySelector("#giftGrid");
+    const modal = document.querySelector("#paymentModal");
+    const pixValue = document.querySelector("#pixValue");
+    const pixMessage = document.querySelector("#pixMessage");
+    const copyPixButton = document.querySelector("#copyPix");
+    const cardCheckout = document.querySelector("#cardCheckout");
+    const cardMessage = document.querySelector("#cardMessage");
+    let activePixKey = "";
+
+    for (const gift of gifts) {
+      const card = document.createElement("article");
+      card.className = "gift-card";
+      const image = document.createElement("img");
+      image.className = "gift-image";
+      image.src = gift.image;
+      image.alt = gift.name;
+      image.loading = "lazy";
+      image.decoding = "async";
+      const body = document.createElement("div");
+      body.className = "gift-body";
+      const title = document.createElement("h3");
+      title.textContent = gift.name;
+      const description = document.createElement("p");
+      description.textContent = gift.description;
+      const bottom = document.createElement("div");
+      bottom.className = "gift-bottom";
+      const price = document.createElement("span");
+      price.className = "gift-price";
+      price.textContent = formatter.format(gift.price);
+      const button = document.createElement("button");
+      button.className = "button";
+      button.type = "button";
+      button.textContent = "Presentear";
+      button.addEventListener("click", () => {
+        copyPixButton.textContent = "Copiar chave PIX";
+        document.querySelector("#selectedGift").textContent = `${gift.name} — ${formatter.format(gift.price)}`;
+        activePixKey = PIX_KEY.trim();
+        pixValue.hidden = !activePixKey;
+        pixValue.textContent = activePixKey;
+        copyPixButton.hidden = !activePixKey;
+        pixMessage.textContent = activePixKey
+          ? "Use a chave abaixo no aplicativo do seu banco. Confira o valor antes de confirmar."
+          : "A chave PIX será informada em breve.";
+        cardCheckout.hidden = true;
+        cardMessage.textContent = "Configure o checkout seguro do seu provedor. Os dados do cartão serão informados lá, não neste site.";
+
+        if (gift.cardCheckoutUrl) {
+          try {
+            const checkout = new URL(gift.cardCheckoutUrl);
+            if (checkout.protocol !== "https:") throw new Error("O checkout deve usar HTTPS.");
+            cardCheckout.href = checkout.href;
+            cardCheckout.hidden = false;
+            cardMessage.textContent = "Você irá para o checkout seguro para pagar com cartão de crédito ou débito.";
+          } catch (error) {
+            cardMessage.textContent = error.message;
+          }
+        }
+
+        modal.hidden = false;
+        document.querySelector("#closePayment").focus();
+      });
+      bottom.append(price, button);
+      body.append(title, description, bottom);
+      card.append(image, body);
+      giftGrid.append(card);
+    }
+
+    const musicToggle = document.querySelector("#musicToggle");
+    const musicLabel = document.querySelector("#musicLabel");
+    const melody = [
+      [392, .62], [440, .62], [523.25, .82], [440, .62],
+      [392, .62], [349.23, .82], [392, .62], [440, .62],
+      [493.88, .82], [440, .62], [392, .62], [349.23, .95]
+    ];
+    let audioContext;
+    let melodyTimer;
+    let noteIndex = 0;
+
+    function playNote(frequency, duration) {
+      if (!audioContext || audioContext.state !== "running") return;
+      const now = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, now);
+      volume.gain.setValueAtTime(.0001, now);
+      volume.gain.exponentialRampToValueAtTime(.045, now + .06);
+      volume.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      oscillator.connect(volume);
+      volume.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + duration + .02);
+    }
+
+    async function toggleMusic() {
+      if (melodyTimer) {
+        window.clearInterval(melodyTimer);
+        melodyTimer = undefined;
+        await audioContext.suspend();
+        musicToggle.setAttribute("aria-pressed", "false");
+        musicToggle.setAttribute("aria-label", "Tocar música");
+        musicLabel.textContent = "Tocar música";
+        return;
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) throw new Error("Este navegador não oferece suporte à reprodução de áudio.");
+      audioContext ??= new AudioContextClass();
+      await audioContext.resume();
+      musicToggle.setAttribute("aria-pressed", "true");
+      musicToggle.setAttribute("aria-label", "Pausar música");
+      musicLabel.textContent = "Pausar música";
+
+      const playNextNote = () => {
+        const [frequency, duration] = melody[noteIndex];
+        playNote(frequency, duration);
+        noteIndex = (noteIndex + 1) % melody.length;
+      };
+      playNextNote();
+      melodyTimer = window.setInterval(playNextNote, 760);
+    }
+
+    musicToggle.addEventListener("click", async () => {
+      try {
+        await toggleMusic();
+      } catch (error) {
+        musicLabel.textContent = "Áudio indisponível";
+        musicToggle.setAttribute("aria-label", error.message);
+        musicToggle.setAttribute("aria-pressed", "false");
+      }
+    });
+
+    copyPixButton.addEventListener("click", async () => {
+      if (!activePixKey) return;
+      try {
+        await navigator.clipboard.writeText(activePixKey);
+        copyPixButton.textContent = "Chave copiada";
+      } catch {
+        pixMessage.textContent = "Não foi possível copiar automaticamente. Selecione e copie a chave acima.";
+      }
+    });
+
+    document.querySelector("#closePayment").addEventListener("click", () => {
+      modal.hidden = true;
+    });
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.hidden = true;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) modal.hidden = true;
+    });
+  </script>
+</body>
+</html>

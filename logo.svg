@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+  <circle cx="50" cy="50" r="47" fill="#f2f3e8" stroke="#355b25" stroke-width="2"/>
+  <circle cx="50" cy="50" r="41" fill="none" stroke="#b8994f" stroke-width="1"/>
+  <path d="M25 67c-7-10-8-23-4-34m54 34c7-10 8-23 4-34" fill="none" stroke="#355b25" stroke-linecap="round" stroke-width="1.7"/>
+  <path d="M23 56c-7-1-10-5-11-10 7 0 11 3 11 10Zm-1-14c-6-3-8-8-7-13 6 2 9 6 7 13Zm4-13c-4-5-4-10-1-14 5 4 6 8 1 14Zm51 27c7-1 10-5 11-10-7 0-11 3-11 10Zm1-14c6-3 8-8 7-13-6 2-9 6-7 13Zm-4-13c4-5 4-10 1-14-5 4-6 8-1 14Z" fill="#557544"/>
+  <path d="M34 66h32" stroke="#b8994f" stroke-width="1"/>
+  <text x="50" y="52" fill="#274b2c" font-family="Georgia,serif" font-size="25" text-anchor="middle">V&amp;D</text>
+  <text x="50" y="77" fill="#355b25" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.2" text-anchor="middle">VITOR • DANI</text>
+</svg>
