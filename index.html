@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f2f3e8">
   <meta name="description" content="Celebre conosco o casamento de Vitor e Dani.">
   <title>Casamento Vitor e Dani</title>
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -147,7 +147,7 @@
       padding: 50px 24px;
       background: var(--paper);
     }
-    .welcome-jesus { display: block; width: 100%; max-height: 270px; filter: drop-shadow(0 10px 12px rgba(49,67,39,.12)); }
+    .welcome-jesus { display: block; width: 100%; max-height: 270px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(49,67,39,.12)); }
     .welcome-inner { width: 100%; }
     h2, h3 { font-family: var(--serif); font-weight: 500; }
     .welcome h2 { margin: 0; color: #2f5038; font-size: 2.15rem; line-height: 1.02; }
@@ -314,7 +314,7 @@
 <body>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Casamento Vitor e Dani, início">
-      <img src="assets/logo.svg" alt="">
+      <img src="./logo.svg" alt="Logo do casamento de Vitor e Dani">
       <span class="brand-title">
         <strong>Vitor <span>&amp;</span> Dani</strong>
         <small>Nosso casamento</small>
@@ -344,7 +344,7 @@
     </section>
 
     <section class="welcome">
-      <img class="welcome-jesus" src="assets/jesus-coracao.png" alt="Jesus segurando um coração, com um círculo verde suave ao fundo">
+      <img class="welcome-jesus" src="./jesus-coracao.png" alt="Jesus segurando um coração, com um círculo verde suave ao fundo">
       <div class="welcome-inner">
         <h2>Um caminho compartilhado<br>na fé</h2>
         <blockquote class="welcome-verse">
@@ -436,9 +436,8 @@
       <div class="payment-options">
         <section class="payment-option">
           <h3>PIX</h3>
-          <p id="pixMessage">A chave PIX será informada em breve.</p>
-          <div class="pix-value" id="pixValue" hidden></div>
-          <button class="button" id="copyPix" type="button" hidden>Copiar chave PIX</button>
+          <p id="pixMessage">Você será redirecionado para a página PIX para concluir o presente.</p>
+          <a class="button" id="pixCheckout" href="https://linkspix.app/casamentovd" target="_blank" rel="noopener noreferrer">Pagar com PIX</a>
         </section>
         <section class="payment-option">
           <h3>Cartão de crédito ou débito</h3>
@@ -451,8 +450,8 @@
   </div>
 
   <script>
-    // Preencha a chave PIX e os links HTTPS de checkout do provedor. Nunca colete dados de cartão neste site.
-    const PIX_KEY = "";
+    // Link oficial de pagamento via PIX
+    const PIX_URL = "https://linkspix.app/casamentovd";
     const gifts = [
       { name: "Uma cueca nova", description: "Para renovar o guarda-roupa do noivo.", price: 200, image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" },
       { name: "Vale para o noivo lavar a louça", description: "Uma folga merecida da pia para a noiva.", price: 100, image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80", cardCheckoutUrl: "" },
@@ -464,12 +463,10 @@
     const formatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
     const giftGrid = document.querySelector("#giftGrid");
     const modal = document.querySelector("#paymentModal");
-    const pixValue = document.querySelector("#pixValue");
+    const pixCheckout = document.querySelector("#pixCheckout");
     const pixMessage = document.querySelector("#pixMessage");
-    const copyPixButton = document.querySelector("#copyPix");
     const cardCheckout = document.querySelector("#cardCheckout");
     const cardMessage = document.querySelector("#cardMessage");
-    let activePixKey = "";
 
     for (const gift of gifts) {
       const card = document.createElement("article");
@@ -496,15 +493,9 @@
       button.type = "button";
       button.textContent = "Presentear";
       button.addEventListener("click", () => {
-        copyPixButton.textContent = "Copiar chave PIX";
         document.querySelector("#selectedGift").textContent = `${gift.name} — ${formatter.format(gift.price)}`;
-        activePixKey = PIX_KEY.trim();
-        pixValue.hidden = !activePixKey;
-        pixValue.textContent = activePixKey;
-        copyPixButton.hidden = !activePixKey;
-        pixMessage.textContent = activePixKey
-          ? "Use a chave abaixo no aplicativo do seu banco. Confira o valor antes de confirmar."
-          : "A chave PIX será informada em breve.";
+        pixCheckout.href = PIX_URL;
+        pixMessage.textContent = `Abra o link do PIX para enviar ${formatter.format(gift.price)} e informe o valor lá.`;
         cardCheckout.hidden = true;
         cardMessage.textContent = "Configure o checkout seguro do seu provedor. Os dados do cartão serão informados lá, não neste site.";
 
@@ -591,16 +582,6 @@
         musicLabel.textContent = "Áudio indisponível";
         musicToggle.setAttribute("aria-label", error.message);
         musicToggle.setAttribute("aria-pressed", "false");
-      }
-    });
-
-    copyPixButton.addEventListener("click", async () => {
-      if (!activePixKey) return;
-      try {
-        await navigator.clipboard.writeText(activePixKey);
-        copyPixButton.textContent = "Chave copiada";
-      } catch {
-        pixMessage.textContent = "Não foi possível copiar automaticamente. Selecione e copie a chave acima.";
       }
     });
 
