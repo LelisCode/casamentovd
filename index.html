@@ -296,9 +296,9 @@
         min-height: 250px;
         max-height: 62dvh;
       }
-      .splash-hero::before { height: 104px; }
+      .splash-hero::before { height: 118px; }
       .splash-hero > img {
-        object-position: 78% center;
+        object-position: 82% center;
       }
       .hero-overlay-nav {
         top: calc(8px + env(safe-area-inset-top));
@@ -310,26 +310,23 @@
       }
       .hero-monogram img {
         width: auto;
-        height: 44px;
-        max-height: 44px;
-        max-width: 110px;
+        height: 36px;
+        max-height: 36px;
+        max-width: 84px;
         object-fit: contain;
       }
       .hero-links {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         justify-content: flex-end;
-        gap: 8px;
+        gap: 4px 8px;
         margin-right: 0;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        max-width: calc(100% - 118px);
+        overflow: visible;
+        max-width: calc(100% - 92px);
       }
-      .hero-links::-webkit-scrollbar { display: none; }
       .hero-btn {
-        font-size: .56rem;
-        letter-spacing: .06em;
-        padding: 4px 0;
+        font-size: clamp(.52rem, 1.5vw, .62rem);
+        letter-spacing: .04em;
+        padding: 2px 0;
         white-space: nowrap;
       }
 
@@ -386,8 +383,8 @@
     @media (max-width: 430px) {
       .splash-hero { aspect-ratio: 16 / 11; }
       .splash-hero > img { object-position: 86% center; }
-      .hero-monogram img { height: 38px; max-height: 38px; max-width: 96px; }
-      .hero-links { max-width: calc(100% - 104px); gap: 6px; }
+      .hero-monogram img { height: 32px; max-height: 32px; max-width: 74px; }
+      .hero-links { max-width: calc(100% - 82px); gap: 3px 6px; }
       .countdown-grid { gap: 5px; }
       .countdown-bubble { padding: 11px 2px; }
     }
