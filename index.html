@@ -110,16 +110,16 @@
       outline: none;
     }
 
-    /* Contagem regressiva com fundo de papel fibroso claro */
+    /* Contagem regressiva com textura de papel contínuo (sem grades/losangos) */
     .countdown-section {
       position: relative;
       padding: 68px 24px;
       background-color: #f3f4f2;
       background-image:
-        repeating-linear-gradient(108deg, rgba(186, 192, 149, 0.14) 0px, rgba(255, 255, 255, 0.35) 2px, rgba(120, 128, 92, 0.08) 4px, transparent 7px),
-        repeating-linear-gradient(72deg, rgba(255, 255, 255, 0.45) 0px, rgba(99, 107, 47, 0.05) 3px, transparent 8px),
-        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.65), transparent 60%),
-        radial-gradient(circle at 80% 75%, rgba(186, 192, 149, 0.22), transparent 65%);
+        repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.52) 0px, rgba(255, 255, 255, 0.52) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(64deg, rgba(186, 192, 149, 0.10) 0px, rgba(186, 192, 149, 0.10) 1px, transparent 1px, transparent 6px),
+        radial-gradient(ellipse 90% 70% at 15% 20%, rgba(255, 255, 255, 0.72), transparent 65%),
+        radial-gradient(ellipse 80% 75% at 85% 80%, rgba(186, 192, 149, 0.18), transparent 70%);
       border-bottom: 1px solid var(--line);
       text-align: center;
       overflow: hidden;
@@ -130,8 +130,10 @@
       width: min(100%, 920px);
       margin: 0 auto;
       padding: 36px 28px;
-      background: rgba(244, 245, 239, 0.72);
-      border: 1px solid rgba(99, 107, 47, 0.24);
+      background:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.36) 0px, rgba(255, 255, 255, 0.36) 1px, transparent 1px, transparent 5px),
+        rgba(244, 245, 239, 0.78);
+      border: 1px solid rgba(99, 107, 47, 0.22);
       border-radius: 18px;
       box-shadow: 0 10px 26px rgba(67, 73, 31, 0.08);
     }
@@ -269,6 +271,7 @@
         background: var(--sage-soft);
         border-bottom: 1px solid var(--line);
       }
+      .hero-monogram img { max-height: 44px; }
       .hero-links { justify-content: center; gap: 8px 12px; margin-right: 0; }
       .hero-btn { white-space: normal; text-align: center; }
     }
