@@ -110,39 +110,19 @@
       outline: none;
     }
 
-    /* Contagem regressiva com textura de papel na paleta verde oliva */
+    /* Contagem regressiva com fundo de papel fibroso claro */
     .countdown-section {
       position: relative;
       padding: 68px 24px;
-      background-color: var(--sage);
+      background-color: #f3f4f2;
       background-image:
-        radial-gradient(ellipse at 18% 22%, rgba(244, 245, 239, 0.72) 0%, transparent 55%),
-        radial-gradient(ellipse at 82% 76%, rgba(99, 107, 47, 0.22) 0%, transparent 58%),
-        repeating-linear-gradient(12deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px),
-        repeating-linear-gradient(-24deg, rgba(67, 73, 31, 0.05) 0 1px, transparent 1px 7px),
-        linear-gradient(180deg, #cfd4b1 0%, var(--sage) 52%, #aeb587 100%);
+        repeating-linear-gradient(108deg, rgba(186, 192, 149, 0.14) 0px, rgba(255, 255, 255, 0.35) 2px, rgba(120, 128, 92, 0.08) 4px, transparent 7px),
+        repeating-linear-gradient(72deg, rgba(255, 255, 255, 0.45) 0px, rgba(99, 107, 47, 0.05) 3px, transparent 8px),
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.65), transparent 60%),
+        radial-gradient(circle at 80% 75%, rgba(186, 192, 149, 0.22), transparent 65%);
       border-bottom: 1px solid var(--line);
       text-align: center;
       overflow: hidden;
-    }
-    .countdown-section::before,
-    .countdown-section::after {
-      content: "";
-      position: absolute;
-      left: -4%;
-      right: -4%;
-      height: 18px;
-      pointer-events: none;
-    }
-    .countdown-section::before {
-      top: 0;
-      background: linear-gradient(135deg, var(--paper) 25%, transparent 25%) -9px 0 / 18px 18px repeat-x;
-      opacity: 0.55;
-    }
-    .countdown-section::after {
-      bottom: 0;
-      background: linear-gradient(45deg, var(--paper) 25%, transparent 25%) -9px 0 / 18px 18px repeat-x;
-      opacity: 0.55;
     }
     .countdown-inner {
       position: relative;
@@ -150,14 +130,10 @@
       width: min(100%, 920px);
       margin: 0 auto;
       padding: 36px 28px;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.78), rgba(244, 245, 239, 0.92) 70%),
-        var(--paper);
-      border: 1px solid rgba(99, 107, 47, 0.28);
-      border-radius: 14px 26px 18px 24px;
-      box-shadow:
-        0 14px 30px rgba(67, 73, 31, 0.14),
-        inset 0 0 28px rgba(186, 192, 149, 0.35);
+      background: rgba(244, 245, 239, 0.72);
+      border: 1px solid rgba(99, 107, 47, 0.24);
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(67, 73, 31, 0.08);
     }
     .countdown-title {
       margin: 0 0 28px;
