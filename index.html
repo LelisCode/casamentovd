@@ -67,22 +67,17 @@
     }
     .hero-monogram {
       display: inline-flex;
-      align-items: flex-start;
+      align-items: center;
       padding: 0;
       color: var(--ink);
-      font: 400 clamp(1.8rem, 4.3vw, 3.9rem)/0.82 var(--serif);
-      letter-spacing: -.06em;
       text-decoration: none;
       cursor: pointer;
     }
-    .hero-monogram .amp {
-      font-style: italic;
-      font-size: 0.62em;
-      align-self: center;
-      margin: 0 -0.06em 0 0.02em;
-    }
-    .hero-monogram .d {
-      margin-top: 0.24em;
+    .hero-monogram img {
+      display: block;
+      width: auto;
+      height: clamp(2.2rem, 5vw, 4.4rem);
+      object-fit: contain;
     }
     .hero-links {
       display: flex;
@@ -201,7 +196,7 @@
       <h1 class="sr-only">Casamento Victor e Danieli</h1>
       <nav class="hero-overlay-nav" aria-label="Navegação principal">
         <a class="hero-monogram" href="#capa" aria-label="Voltar ao início">
-          <span>V</span><span class="amp">&amp;</span><span class="d">D</span>
+          <img src="./vd.png" alt="Logo Victor e Danieli">
         </a>
         <div class="hero-links">
           <a class="hero-btn" href="#detalhes">Informações</a>
