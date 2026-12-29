@@ -196,19 +196,60 @@
     }
 
     .button, .outline-link {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
       padding: 10px 22px; border-radius: 999px; font: 600 .72rem/1 var(--sans);
       letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer;
     }
     .button { border: 1px solid var(--olive); background: var(--olive); color: #f7f8f2; }
-    .outline-link { border: 1px solid var(--olive); background: transparent; color: var(--olive-dark); }
+    .outline-link {
+      border: 1px solid var(--olive);
+      background: transparent;
+      color: var(--olive-dark);
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .outline-link:hover,
+    .outline-link:focus-visible {
+      background: rgba(99, 107, 47, .1);
+      outline: none;
+    }
+    .outline-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
 
     .section { padding: 76px 24px; }
+    .section--sage-light {
+      background: color-mix(in srgb, var(--sage) 42%, var(--paper));
+      border-bottom: 1px solid var(--line);
+    }
     .section--sage { background: var(--sage); }
     .section--grad { background: linear-gradient(180deg, var(--paper), var(--sage-soft)); }
     .inner { width: min(100%, 960px); margin: 0 auto; }
     .heading { margin: 0; color: var(--olive-dark); font: 500 2.3rem/1.05 var(--serif); text-align: center; }
     .intro { margin: 12px auto 34px; max-width: 620px; color: var(--muted); text-align: center; }
+
+    .info-box {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 34px 28px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(244, 245, 239, .86);
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(67, 73, 31, .08);
+    }
+    .info-box p {
+      margin: 0 0 8px;
+      color: var(--olive-dark);
+      font-size: 1rem;
+    }
+    .info-box .info-address {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .card, .gift-card, .photo-card {
       display: flex; flex-direction: column; border-radius: 18px;
@@ -305,26 +346,24 @@
       </div>
     </section>
 
-    <section class="section section--sage" id="detalhes">
+    <section class="section section--sage-light" id="detalhes">
       <div class="inner">
         <h2 class="heading">Informações</h2>
-        <p class="intro">Cerimónia às 14 horas na Rua das Quaresmas, 1800.</p>
-        <div class="grid-3">
-          <article class="card">
-            <h3>Horário e local</h3>
-            <p>Esperamos por si pontualmente às 14h.</p>
-            <a class="outline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Quaresmas%2C%201800" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a>
-          </article>
-          <article class="card">
-            <h3>Lista de presentes</h3>
-            <p>Escolha um presente simbólico para o casal.</p>
-            <a class="outline-link" href="#presentes">Ver presentes</a>
-          </article>
-          <article class="card">
-            <h3>Confirme a sua presença</h3>
-            <p>Avise quantas pessoas irão consigo.</p>
-            <button class="button" type="button" data-open-rsvp>Confirmar agora</button>
-          </article>
+        <div class="info-box">
+          <p><strong>Localização da cerimônia:</strong> A Casa Eventos Sunset</p>
+          <p class="info-address">Rua Quaresmeiras, 1800</p>
+          <a
+            class="outline-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=A%20Casa%20Eventos%20Sunset%2C%20Rua%20Quaresmeiras%2C%201800"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path>
+              <circle cx="12" cy="9.5" r="2.5"></circle>
+            </svg>
+            Ver no Google Maps
+          </a>
         </div>
       </div>
     </section>
@@ -359,7 +398,7 @@
 
     <section class="contact" id="contato">
       <h2>Confirme a sua presença</h2>
-      <p>Rua das Quaresmas, 1800 · 14 horas</p>
+      <p>A Casa Eventos Sunset · Rua Quaresmeiras, 1800 · 14 horas</p>
       <button class="outline-link" type="button" data-open-rsvp>Preencher confirmação</button>
     </section>
   </main>
