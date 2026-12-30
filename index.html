@@ -258,25 +258,7 @@
 
     .contact { padding: 56px 24px; background: var(--olive); color: var(--paper); text-align: center; }
     .contact .outline-link { border-color: var(--paper); color: var(--paper); }
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 24px;
-      background: var(--olive-dark);
-      color: var(--sage-soft);
-      font-size: .72rem;
-    }
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-left: auto;
-    }
+    footer { padding: 16px; background: var(--olive-dark); color: var(--sage-soft); font-size: .72rem; text-align: center; }
 
     .music-toggle {
       position: fixed; right: 18px; bottom: 18px; z-index: 15;
@@ -359,41 +341,16 @@
       .grid-3 { grid-template-columns: 1fr; gap: 16px; }
       .splash-hero { aspect-ratio: 4 / 3; min-height: 250px; max-height: 62dvh; }
       .splash-hero::before { height: 118px; }
-      .splash-hero > img { object-position: 82% center; }
+      .splash-hero > img { object-position: center center; }
       .hero-overlay-nav {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: start;
         top: calc(8px + env(safe-area-inset-top));
         left: calc(10px + env(safe-area-inset-left));
         right: calc(10px + env(safe-area-inset-right));
         gap: 8px;
       }
-      .hero-monogram img {
-        width: auto;
-        height: 36px;
-        max-height: 36px;
-        max-width: 84px;
-        object-fit: contain;
-      }
-      .hero-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        align-content: flex-start;
-        justify-self: end;
-        width: fit-content;
-        max-width: 100%;
-        margin: 0;
-        gap: 4px 10px;
-        text-align: right;
-      }
-      .hero-btn {
-        flex: 0 0 auto;
-        font-size: clamp(.54rem, 1.65vw, .66rem);
-        letter-spacing: .05em;
-        padding: 2px 0;
-      }
+      .hero-monogram img { width: auto; height: 36px; max-height: 36px; max-width: 84px; object-fit: contain; }
+      .hero-links { flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; max-width: calc(100% - 92px); }
+      .hero-btn { font-size: clamp(.52rem, 1.5vw, .62rem); letter-spacing: .04em; padding: 2px 0; }
       .countdown-section { padding: clamp(28px, 7vw, 44px) clamp(10px, 3vw, 18px); }
       .countdown-inner { padding: clamp(18px, 4.5vw, 26px) clamp(10px, 2.8vw, 18px); border-radius: 16px; }
       .countdown-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(5px, 1.6vw, 10px); }
@@ -402,47 +359,6 @@
       .countdown-label { font-size: clamp(.46rem, 1.45vw, .6rem); }
       .countdown-verse p { font-size: clamp(1.48rem, 6.4vw, 2.25rem); }
       .admin-summary { grid-template-columns: 1fr; }
-      .contact {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        text-align: right;
-      }
-      .contact .outline-link,
-      .contact .button {
-        align-self: flex-end;
-      }
-      footer {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: flex-end;
-        text-align: right;
-        gap: 10px;
-        padding: 16px calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
-      }
-      footer > * {
-        align-self: flex-end;
-      }
-      footer .footer-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-      }
-      footer .footer-actions .button,
-      footer .footer-actions .outline-link,
-      footer .footer-actions button,
-      footer .footer-actions a,
-      footer > .button,
-      footer > .outline-link,
-      footer > button,
-      footer > a {
-        margin-left: auto;
-        align-self: flex-end;
-      }
     }
   </style>
 </head>
@@ -522,12 +438,7 @@
     </section>
   </main>
 
-  <footer>
-    <span>Com carinho, Victor e Danieli</span>
-    <div class="footer-actions">
-      <button class="outline-link" type="button" data-open-rsvp>Confirmar presença</button>
-    </div>
-  </footer>
+  <footer>Com carinho, Victor e Danieli</footer>
 
   <div class="modal" id="paymentModal" role="dialog" aria-modal="true" hidden>
     <div class="modal-card">
@@ -676,9 +587,11 @@
     });
     document.querySelector("#closePayment").addEventListener("click", () => { paymentModal.hidden = true; });
 
-    const STORAGE_KEY = "casamento_vd_rsvp_v5";
-    const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
-    const ADMIN_USERS = ["danieli lelis", "vitor leandro"];
+    const STORAGE_KEY = "casamento_vd_rsvp_v9";
+    const SPREADSHEET_ID = "1VgYykZQFnV-IN8ceYXJkdPAwH6_IPhrVq4tdBT7nKto";
+    const SCRIPT_LIBRARY_ID = "1I1mTP8pY_8hsvIlQXTJldcukEh9gQ9zra1kSHQBQz-90ntWwNa1XufQf";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzQKIS_G67kUfg7K-_oqB7PxNfJxuwwY0pmGAOKpIB1eduJ8Xmb_a5dv_zKJteV-SS-/exec";
+    const ADMIN_USERS = ["danieli lelis", "victor leandro"];
     const ADMIN_PASS = "D@ni55cssmile22";
 
     const normalizeName = (str) => String(str || "")
@@ -768,7 +681,11 @@
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(body)
+          body: JSON.stringify({
+            spreadsheetId: SPREADSHEET_ID,
+            scriptLibraryId: SCRIPT_LIBRARY_ID,
+            ...body
+          })
         });
       } catch (_) {}
     }
@@ -776,8 +693,13 @@
     async function loadCloudStore() {
       if (!API_URL || API_URL.startsWith("COLE_AQUI")) return loadStore();
       try {
-        const res = await fetch(`${API_URL}?action=list`, { cache: "no-store" });
-        const data = await res.json();
+        const url = `${API_URL}?action=list&spreadsheetId=${encodeURIComponent(SPREADSHEET_ID)}&scriptLibraryId=${encodeURIComponent(SCRIPT_LIBRARY_ID)}`;
+        const res = await fetch(url, { cache: "no-store", redirect: "follow" });
+        const text = await res.text();
+        if (!text.trim().startsWith("{")) {
+          return loadStore();
+        }
+        const data = JSON.parse(text);
         let store = {
           confirmed: Array.isArray(data.confirmed) ? data.confirmed : [],
           cancelled: Array.isArray(data.cancelled) ? data.cancelled : []
@@ -962,73 +884,87 @@
 
     document.querySelector("#rsvpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const qty = Math.min(7, Math.max(1, Number(guestCountSelect.value) || 1));
-      const store = loadStore();
-      const existingNames = getConfirmedNameSet(store);
-      const batchNames = new Set();
-      const guests = [];
-      const duplicates = [];
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
 
-      for (let i = 1; i <= qty; i++) {
-        const rawName = document.querySelector(`#guestName_${i}`).value.replace(/\s+/g, " ").trim();
-        const norm = normalizeName(rawName);
-        if (!norm) continue;
-        if (existingNames.has(norm) || batchNames.has(norm)) {
-          duplicates.push(rawName);
-          continue;
+      try {
+        const qty = Math.min(7, Math.max(1, Number(guestCountSelect.value) || 1));
+        const store = loadStore();
+        const existingNames = getConfirmedNameSet(store);
+        const batchNames = new Set();
+        const guests = [];
+        const duplicates = [];
+
+        for (let i = 1; i <= qty; i++) {
+          const rawName = document.querySelector(`#guestName_${i}`).value.replace(/\s+/g, " ").trim();
+          const norm = normalizeName(rawName);
+          if (!norm) continue;
+          if (existingNames.has(norm) || batchNames.has(norm)) {
+            duplicates.push(rawName);
+            continue;
+          }
+          batchNames.add(norm);
+          guests.push({ name: rawName, ageGroup: "Maior de 7 anos" });
         }
-        batchNames.add(norm);
-        guests.push({ name: rawName, ageGroup: "Maior de 7 anos" });
-      }
 
-      const fb = document.querySelector("#rsvpFeedback");
-      if (guests.length === 0) {
-        fb.textContent = "Este(s) nome(s) já estão confirmados na lista (maiúsculas/minúsculas não diferenciam).";
-        fb.classList.add("feedback-msg--error");
+        const fb = document.querySelector("#rsvpFeedback");
+        if (guests.length === 0) {
+          fb.textContent = "Este(s) nome(s) já estão confirmados na lista (maiúsculas/minúsculas não diferenciam).";
+          fb.classList.add("feedback-msg--error");
+          fb.hidden = false;
+          return;
+        }
+
+        const entry = { createdAt: new Date().toISOString(), guests };
+        store.confirmed.push(entry);
+        saveStore(store);
+
+        await syncToCloud({ action: "confirm", ...entry });
+
+        fb.classList.remove("feedback-msg--error");
+        fb.textContent = duplicates.length
+          ? `Presença confirmada! Ignoramos duplicata(s): ${duplicates.join(", ")}.`
+          : "Presença confirmada com sucesso!";
         fb.hidden = false;
-        return;
+        e.target.reset();
+        renderGuestFields(1);
+        if (adminAuthenticated) renderAdminDashboard(false);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      const entry = { createdAt: new Date().toISOString(), guests };
-      store.confirmed.push(entry);
-      saveStore(store);
-
-      await syncToCloud({ action: "confirm", ...entry });
-
-      fb.classList.remove("feedback-msg--error");
-      fb.textContent = duplicates.length
-        ? `Presença confirmada! Ignoramos duplicata(s): ${duplicates.join(", ")}.`
-        : "Presença confirmada com sucesso!";
-      fb.hidden = false;
-      e.target.reset();
-      renderGuestFields(1);
-      if (adminAuthenticated) renderAdminDashboard(false);
     });
 
     document.querySelector("#cancelForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.querySelector("#cancelName").value.replace(/\s+/g, " ").trim();
-      const count = Math.min(7, Math.max(1, Number(document.querySelector("#cancelCount").value) || 1));
-      const reason = document.querySelector("#cancelReason").value.trim();
-      const item = { createdAt: new Date().toISOString(), name, count, reason };
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
 
-      let store = loadStore();
-      store = removeCancelledFromConfirmed(store, name);
-      const norm = normalizeName(name);
-      const alreadyCancelled = (store.cancelled || []).some((c) => normalizeName(c?.name) === norm);
-      if (!alreadyCancelled) {
-        store.cancelled.push(item);
+      try {
+        const name = document.querySelector("#cancelName").value.replace(/\s+/g, " ").trim();
+        const count = Math.min(7, Math.max(1, Number(document.querySelector("#cancelCount").value) || 1));
+        const reason = document.querySelector("#cancelReason").value.trim();
+        const item = { createdAt: new Date().toISOString(), name, count, reason };
+
+        let store = loadStore();
+        store = removeCancelledFromConfirmed(store, name);
+        const norm = normalizeName(name);
+        const alreadyCancelled = (store.cancelled || []).some((c) => normalizeName(c?.name) === norm);
+        if (!alreadyCancelled) {
+          store.cancelled.push(item);
+        }
+        saveStore(store);
+
+        await syncToCloud({ action: "cancel", ...item });
+
+        const fb = document.querySelector("#cancelFeedback");
+        fb.classList.remove("feedback-msg--error");
+        fb.textContent = "Cancelamento registrado.";
+        fb.hidden = false;
+        e.target.reset();
+        if (adminAuthenticated) renderAdminDashboard(false);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-      saveStore(store);
-
-      await syncToCloud({ action: "cancel", ...item });
-
-      const fb = document.querySelector("#cancelFeedback");
-      fb.classList.remove("feedback-msg--error");
-      fb.textContent = "Cancelamento registrado.";
-      fb.hidden = false;
-      e.target.reset();
-      if (adminAuthenticated) renderAdminDashboard(false);
     });
 
     const musicToggle = document.querySelector("#musicToggle");
@@ -1044,4 +980,3 @@
   </script>
 </body>
 </html>
-<!-- atualizou -->
