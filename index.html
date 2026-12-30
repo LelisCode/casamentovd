@@ -707,6 +707,11 @@
       <form id="cancelForm">
         <label for="cancelName">Seu nome completo</label>
         <input id="cancelName" type="text" required>
+        <label for="cancelAgeGroup">Faixa etária</label>
+        <select id="cancelAgeGroup" required>
+          <option value="Maior de 7 anos">Maior de 7 anos</option>
+          <option value="Menor de 7 anos">Menor de 7 anos</option>
+        </select>
         <label for="cancelCount">Quantas pessoas vão cancelar?</label>
         <select id="cancelCount">
           <option value="1">1 pessoa</option>
@@ -967,8 +972,9 @@
         store.cancelled.slice().reverse().forEach((entry) => {
           const li = document.createElement("li");
           li.className = "admin-item";
+          const ageLabel = entry.ageGroup ? ` · ${escapeHtml(entry.ageGroup)}` : "";
           li.innerHTML = `
-            <div><strong>${escapeHtml(entry.name)}</strong> (${entry.count} pessoa(s))</div>
+            <div><strong>${escapeHtml(entry.name)}</strong> (${entry.count} pessoa(s)${ageLabel})</div>
             ${entry.reason ? `<div style="margin-top:4px;">Recado: ${escapeHtml(entry.reason)}</div>` : ""}
             <div class="admin-meta">Cancelado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
           `;
@@ -1031,7 +1037,7 @@
         lines.push([
           "Cancelado",
           csvCell(entry.name),
-          "",
+          csvCell(entry.ageGroup || ""),
           entry.count || 1,
           csvCell(entry.reason || ""),
           csvCell(formatDatePt(entry.createdAt))
@@ -1097,12 +1103,14 @@
     document.querySelector("#cancelForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.querySelector("#cancelName").value.trim();
+      const ageGroup = document.querySelector("#cancelAgeGroup").value || "Maior de 7 anos";
       const count = Number(document.querySelector("#cancelCount").value) || 1;
       const reason = document.querySelector("#cancelReason").value.trim();
 
       const entry = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name,
+        ageGroup,
         count,
         reason,
         createdAt: new Date().toISOString()
@@ -1112,10 +1120,10 @@
       store.cancelled.push(entry);
       store = removeCancelledFromConfirmed(store, name);
       saveStore(store);
-      await syncToCloud({ type: "cancel", id: entry.id, name, count, reason });
+      await syncToCloud({ type: "cancel", id: entry.id, name, ageGroup, count, reason });
 
       const fb = document.querySelector("#cancelFeedback");
-      fb.textContent = `Cancelamento registrado para ${name} (${count} pessoa(s)). O nome já foi removido da lista de quem vai.`;
+      fb.textContent = `Cancelamento registrado para ${name} (${ageGroup}, ${count} pessoa(s)). O nome já foi removido da lista de quem vai.`;
       fb.hidden = false;
       document.querySelector("#cancelForm").reset();
 
