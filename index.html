@@ -334,15 +334,16 @@
     }
     .admin-item ul { margin: 6px 0 0; padding-left: 18px; }
     .admin-meta { color: var(--muted); font-size: .74rem; margin-top: 4px; }
-    .admin-error { color: #8c2d19; font-size: .8rem; font-weight: 600; margin-top: 8px; }
+.admin-error { color: #8c2d19; font-size: .8rem; font-weight: 600; margin-top: 8px; }
 
- @media (max-width: 900px) {
+@media (max-width: 900px) {
   .contact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    padding-right: 0;
-    text-align: right;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding-left: 16px !important;
+    padding-right: 0 !important;
+    text-align: center !important;
   }
 
   .contact > .outline-link,
@@ -351,19 +352,17 @@
   .contact .button,
   footer .outline-link,
   footer .button {
-    align-self: flex-end;
-    margin-left: auto;
-    margin-right: 0;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    align-self: flex-end !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
   }
 
   footer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    padding-right: 0;
-    text-align: right;
+    text-align: center !important;
+    padding-left: 16px !important;
+    padding-right: 0 !important;
   }
 }
 </head>
