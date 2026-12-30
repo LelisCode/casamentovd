@@ -484,7 +484,7 @@
         <h3 style="margin:0;color:var(--olive-dark);font:600 .95rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;">Acesso dos noivos</h3>
         <form id="adminLoginForm">
           <label for="adminUser">Nome de acesso</label>
-          <input id="adminUser" type="text" autocomplete="username" placeholder="Danieli Lelis ou Vitor Leandro" required>
+          <input id="adminUser" type="text" autocomplete="username" required>
           <label for="adminPass">Senha</label>
           <input id="adminPass" type="password" autocomplete="current-password" required>
           <div class="modal-actions">
@@ -497,7 +497,7 @@
         <div id="adminDashboard" hidden>
           <div class="admin-summary">
             <div class="admin-stat"><strong id="sumTotalPeople">0</strong><span>Confirmados</span></div>
-            <div class="admin-stat"><strong id="sumAdults">0</strong><span>Maiores de 7 anos</span></div>
+            <div class="admin-stat"><strong id="sumCancelledPeople">0</strong><span>Cancelados</span></div>
           </div>
 
           <div class="admin-tabs" role="tablist">
@@ -587,7 +587,7 @@
     });
     document.querySelector("#closePayment").addEventListener("click", () => { paymentModal.hidden = true; });
 
-    const STORAGE_KEY = "casamento_vd_rsvp_v4";
+    const STORAGE_KEY = "casamento_vd_rsvp_v5";
     const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
     const ADMIN_USERS = ["danieli lelis", "vitor leandro"];
     const ADMIN_PASS = "D@ni55cssmile22";
@@ -716,7 +716,7 @@
         const block = document.createElement("div");
         block.className = "guest-block";
         block.innerHTML = `
-          <p class="guest-block-title">Convidado ${i} (maior de 7 anos)</p>
+          <p class="guest-block-title">Convidado ${i}</p>
           <label for="guestName_${i}">Nome completo</label>
           <input id="guestName_${i}" name="guestName_${i}" type="text" required placeholder="Nome completo do convidado ${i}">
         `;
@@ -774,12 +774,12 @@
       store.confirmed.forEach((entry) => {
         totalPeople += (entry.guests || []).length;
       });
+      const cancelledPeople = store.cancelled.reduce((acc, item) => acc + (Number(item.count) || 1), 0);
 
       document.querySelector("#sumTotalPeople").textContent = String(totalPeople);
-      document.querySelector("#sumAdults").textContent = String(totalPeople);
+      document.querySelector("#sumCancelledPeople").textContent = String(cancelledPeople);
 
       tabConfirmed.textContent = `Quem vai (${totalPeople})`;
-      const cancelledPeople = store.cancelled.reduce((acc, item) => acc + (Number(item.count) || 1), 0);
       tabCancelled.textContent = `Quem cancelou (${cancelledPeople})`;
 
       const isConfirmed = activeTab === "confirmed";
