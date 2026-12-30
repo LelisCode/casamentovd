@@ -299,8 +299,7 @@
       text-transform: uppercase;
       color: var(--olive-dark);
     }
-    .guest-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: end; }
-    .rsvp-asterisk { margin: 12px 0 0; font-size: .78rem; color: var(--olive-dark); font-weight: 500; }
+    .rsvp-asterisk { margin: 10px 0 0; font-size: .78rem; color: var(--olive-dark); font-weight: 500; }
     .modal-sublinks {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
@@ -318,7 +317,7 @@
       margin-top: 16px; padding: 16px; border-radius: 14px;
       border: 1px solid var(--line); background: rgba(255, 255, 255, .92);
     }
-    .admin-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .admin-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
     .admin-stat {
       padding: 10px; border-radius: 12px; background: var(--sage-soft);
       border: 1px solid var(--line); text-align: center;
@@ -356,7 +355,6 @@
       .countdown-value { font-size: clamp(1.05rem, 4.5vw, 1.7rem); }
       .countdown-label { font-size: clamp(.46rem, 1.45vw, .6rem); }
       .countdown-verse p { font-size: clamp(1.48rem, 6.4vw, 2.25rem); }
-      .guest-row { grid-template-columns: 1fr; }
       .admin-summary { grid-template-columns: 1fr; }
     }
   </style>
@@ -454,16 +452,19 @@
     <div class="modal-card">
       <h2 id="rsvpTitle">Confirme a sua presença</h2>
       <form id="rsvpForm">
-        <label for="guestCount">Quantas pessoas vão? (até 5)</label>
+        <label for="guestCount">Quantas pessoas vão? (até 7)</label>
         <select id="guestCount">
           <option value="1">1 pessoa</option>
           <option value="2">2 pessoas</option>
           <option value="3">3 pessoas</option>
           <option value="4">4 pessoas</option>
           <option value="5">5 pessoas</option>
+          <option value="6">6 pessoas</option>
+          <option value="7">7 pessoas</option>
         </select>
         <div id="guestFields" aria-live="polite"></div>
-        <p class="rsvp-asterisk">* Lugares limitados: não é permitida a entrada de acompanhantes não confirmados na lista.</p>
+        <p class="rsvp-asterisk">* Registrar apenas maiores de 7 anos</p>
+        <p class="rsvp-asterisk">* A confirmação de presença é valida apenas para convidados</p>
         <div class="modal-actions">
           <button class="button" type="submit">Confirmar presença</button>
           <button class="outline-link" id="closeRsvp" type="button">Fechar</button>
@@ -473,11 +474,11 @@
 
       <div class="modal-sublinks">
         <button class="link-btn" type="button" id="openCancelFromRsvp">Precisa cancelar a presença?</button>
-        <button class="link-btn" type="button" id="toggleAdminSection">Lista da noiva</button>
+        <button class="link-btn" type="button" id="toggleAdminSection">Acesso dos noivos</button>
       </div>
 
-      <section class="admin-panel" id="adminSection" hidden aria-label="Lista da noiva">
-        <h3 style="margin:0;color:var(--olive-dark);font:600 .95rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;">Lista de convidados — Noiva</h3>
+      <section class="admin-panel" id="adminSection" hidden aria-label="Acesso dos noivos">
+        <h3 style="margin:0;color:var(--olive-dark);font:600 .95rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;">Acesso dos noivos</h3>
         <form id="adminLoginForm">
           <label for="adminUser">Nome de acesso</label>
           <input id="adminUser" type="text" autocomplete="username" required>
@@ -494,7 +495,6 @@
           <div class="admin-summary">
             <div class="admin-stat"><strong id="sumTotalPeople">0</strong><span>Confirmados</span></div>
             <div class="admin-stat"><strong id="sumAdults">0</strong><span>Maiores de 7 anos</span></div>
-            <div class="admin-stat"><strong id="sumKids">0</strong><span>Menores de 7 anos</span></div>
           </div>
 
           <div class="admin-tabs" role="tablist">
@@ -518,18 +518,15 @@
       <form id="cancelForm">
         <label for="cancelName">Seu nome completo</label>
         <input id="cancelName" type="text" required>
-        <label for="cancelAgeGroup">Faixa etária</label>
-        <select id="cancelAgeGroup" required>
-          <option value="Maior de 7 anos">Maior de 7 anos</option>
-          <option value="Menor de 7 anos">Menor de 7 anos</option>
-        </select>
-        <label for="cancelCount">Quantas pessoas vão cancelar?</label>
+        <label for="cancelCount">Quantas pessoas vão cancelar? (até 7)</label>
         <select id="cancelCount">
           <option value="1">1 pessoa</option>
           <option value="2">2 pessoas</option>
           <option value="3">3 pessoas</option>
           <option value="4">4 pessoas</option>
           <option value="5">5 pessoas</option>
+          <option value="6">6 pessoas</option>
+          <option value="7">7 pessoas</option>
         </select>
         <label for="cancelReason">Recado para os noivos (opcional)</label>
         <textarea id="cancelReason" rows="2" placeholder="Ex.: imprevisto de viagem"></textarea>
@@ -585,9 +582,12 @@
       });
       giftGrid.append(card);
     });
+    document.querySelector("#closePayment").addEventListener("click", () => { paymentModal.hidden = true; });
 
-    const STORAGE_KEY = "casamento_vd_rsvp_v2";
+    const STORAGE_KEY = "casamento_vd_rsvp_v3";
     const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
+    const ADMIN_USER = "noivos";
+    const ADMIN_PASS = "victordanieli2027";
 
     const normalizeName = (str) => String(str || "")
       .normalize("NFD")
@@ -667,32 +667,35 @@
     const guestFields = document.querySelector("#guestFields");
 
     const renderGuestFields = (count) => {
-      const qty = Math.min(5, Math.max(1, Number(count) || 1));
+      const qty = Math.min(7, Math.max(1, Number(count) || 1));
       guestFields.innerHTML = "";
       for (let i = 1; i <= qty; i++) {
         const block = document.createElement("div");
         block.className = "guest-block";
         block.innerHTML = `
-          <p class="guest-block-title">Convidado ${i}</p>
-          <div class="guest-row">
-            <div>
-              <label for="guestName_${i}">Nome completo</label>
-              <input id="guestName_${i}" name="guestName_${i}" type="text" required placeholder="Nome do convidado ${i}">
-            </div>
-            <div>
-              <label for="guestAge_${i}">Faixa etária</label>
-              <select id="guestAge_${i}" name="guestAge_${i}" required>
-                <option value="Maior de 7 anos">Maior de 7 anos</option>
-                <option value="Menor de 7 anos">Menor de 7 anos</option>
-              </select>
-            </div>
-          </div>
+          <p class="guest-block-title">Convidado ${i} (maior de 7 anos)</p>
+          <label for="guestName_${i}">Nome completo</label>
+          <input id="guestName_${i}" name="guestName_${i}" type="text" required placeholder="Nome completo do convidado ${i}">
         `;
         guestFields.append(block);
       }
     };
     renderGuestFields(guestCountSelect.value);
     guestCountSelect.addEventListener("change", () => renderGuestFields(guestCountSelect.value));
+
+    document.querySelectorAll("[data-open-rsvp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelector("#rsvpFeedback").hidden = true;
+        rsvpModal.hidden = false;
+      });
+    });
+    document.querySelector("#closeRsvp").addEventListener("click", () => { rsvpModal.hidden = true; });
+    document.querySelector("#openCancelFromRsvp").addEventListener("click", () => {
+      rsvpModal.hidden = true;
+      document.querySelector("#cancelFeedback").hidden = true;
+      cancelModal.hidden = false;
+    });
+    document.querySelector("#closeCancel").addEventListener("click", () => { cancelModal.hidden = true; });
 
     const adminSection = document.querySelector("#adminSection");
     const adminLoginForm = document.querySelector("#adminLoginForm");
@@ -705,6 +708,10 @@
     let adminAuthenticated = false;
     let activeTab = "confirmed";
 
+    document.querySelector("#toggleAdminSection").addEventListener("click", () => {
+      adminSection.hidden = !adminSection.hidden;
+    });
+
     const formatDatePt = (iso) => {
       try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); }
       catch (_) { return iso; }
@@ -716,78 +723,71 @@
       if (!adminAuthenticated) return;
       const store = fromCloud ? await loadCloudStore() : loadStore();
 
-      let totalPeople = 0, adults = 0, kids = 0;
+      let totalPeople = 0;
       store.confirmed.forEach((entry) => {
-        (entry.guests || []).forEach((g) => {
-          totalPeople += 1;
-          if (String(g.ageGroup).toLowerCase().includes("menor")) kids += 1;
-          else adults += 1;
-        });
+        totalPeople += (entry.guests || []).length;
       });
 
       document.querySelector("#sumTotalPeople").textContent = String(totalPeople);
-      document.querySelector("#sumAdults").textContent = String(adults);
-      document.querySelector("#sumKids").textContent = String(kids);
+      document.querySelector("#sumAdults").textContent = String(totalPeople);
 
       tabConfirmed.textContent = `Quem vai (${totalPeople})`;
       const cancelledPeople = store.cancelled.reduce((acc, item) => acc + (Number(item.count) || 1), 0);
       tabCancelled.textContent = `Quem cancelou (${cancelledPeople})`;
 
-      tabConfirmed.className = activeTab === "confirmed" ? "button" : "outline-link";
-      tabCancelled.className = activeTab === "cancelled" ? "button" : "outline-link";
+      const isConfirmed = activeTab === "confirmed";
+      tabConfirmed.className = isConfirmed ? "button" : "outline-link";
+      tabCancelled.className = !isConfirmed ? "button" : "outline-link";
+      tabConfirmed.setAttribute("aria-selected", String(isConfirmed));
+      tabCancelled.setAttribute("aria-selected", String(!isConfirmed));
 
       adminList.innerHTML = "";
-      if (activeTab === "confirmed") {
+      if (isConfirmed) {
         if (!store.confirmed.length) {
-          adminList.innerHTML = `<li class="admin-item">Ainda não há presenças confirmadas.</li>`;
+          adminList.innerHTML = `<li class="admin-item">Nenhuma presença confirmada ainda.</li>`;
           return;
         }
-        store.confirmed.slice().reverse().forEach((entry) => {
+        store.confirmed.forEach((entry) => {
+          const guests = Array.isArray(entry.guests) ? entry.guests : [];
           const li = document.createElement("li");
           li.className = "admin-item";
-          const items = (entry.guests || [])
-            .map((g) => `<li><strong>${escapeHtml(g.name)}</strong> — ${escapeHtml(g.ageGroup || "Maior de 7 anos")}</li>`)
-            .join("");
-          li.innerHTML = `<div><strong>Grupo com ${entry.guests.length} pessoa(s)</strong></div><ul>${items}</ul><div class="admin-meta">Confirmado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>`;
+          li.innerHTML = `
+            <strong>${guests.length} pessoa(s)</strong>
+            <ul>${guests.map((g) => `<li>${escapeHtml(g.name || "")}</li>`).join("")}</ul>
+            <div class="admin-meta">${escapeHtml(formatDatePt(entry.createdAt || ""))}</div>
+          `;
           adminList.append(li);
         });
       } else {
         if (!store.cancelled.length) {
-          adminList.innerHTML = `<li class="admin-item">Ainda não há cancelamentos.</li>`;
+          adminList.innerHTML = `<li class="admin-item">Nenhum cancelamento registrado.</li>`;
           return;
         }
-        store.cancelled.slice().reverse().forEach((entry) => {
+        store.cancelled.forEach((item) => {
           const li = document.createElement("li");
           li.className = "admin-item";
-          const ageLabel = entry.ageGroup || "Maior de 7 anos";
           li.innerHTML = `
-            <div><strong>${escapeHtml(entry.name)}</strong> — ${escapeHtml(ageLabel)} (${entry.count} pessoa(s))</div>
-            ${entry.reason ? `<div style="margin-top:4px;">Recado: ${escapeHtml(entry.reason)}</div>` : ""}
-            <div class="admin-meta">Cancelado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
+            <strong>${escapeHtml(item.name || "")}</strong> (${Number(item.count) || 1} pessoa(s))
+            ${item.reason ? `<div>Motivo: ${escapeHtml(item.reason)}</div>` : ""}
+            <div class="admin-meta">${escapeHtml(formatDatePt(item.createdAt || ""))}</div>
           `;
           adminList.append(li);
         });
       }
     };
 
-    document.querySelector("#toggleAdminSection").addEventListener("click", () => {
-      adminSection.hidden = !adminSection.hidden;
-      if (!adminSection.hidden && adminAuthenticated) renderAdminDashboard(true);
-    });
-
-    adminLoginForm.addEventListener("submit", (e) => {
+    adminLoginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const user = document.querySelector("#adminUser").value.trim();
       const pass = document.querySelector("#adminPass").value;
-      if (user === "Danieli Lelis" && pass === "D@ni55cssmile22") {
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
         adminAuthenticated = true;
         adminError.hidden = true;
-        adminLoginForm.querySelectorAll("label, input, button[type='submit']").forEach((el) => { el.hidden = true; });
-        adminLogout.hidden = false;
         adminDashboard.hidden = false;
-        renderAdminDashboard(true);
+        adminLogout.hidden = false;
+        await renderAdminDashboard(true);
       } else {
-        adminError.textContent = "Nome de acesso ou senha incorretos.";
+        adminError.textContent = "Usuário ou senha inválidos.";
         adminError.hidden = false;
       }
     });
@@ -797,26 +797,25 @@
       adminDashboard.hidden = true;
       adminLogout.hidden = true;
       adminLoginForm.reset();
-      adminLoginForm.querySelectorAll("label, input, button[type='submit']").forEach((el) => { el.hidden = false; });
     });
 
     tabConfirmed.addEventListener("click", () => { activeTab = "confirmed"; renderAdminDashboard(false); });
     tabCancelled.addEventListener("click", () => { activeTab = "cancelled"; renderAdminDashboard(false); });
     document.querySelector("#refreshAdminData").addEventListener("click", () => renderAdminDashboard(true));
 
-    const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     document.querySelector("#exportAdminCsv").addEventListener("click", () => {
       const store = loadStore();
-      const lines = ["Status;Nome;Faixa etaria;Quantidade;Recado;Data"];
+      const rows = [["Status", "Data", "Nome completo", "Quantidade", "Motivo"]];
       store.confirmed.forEach((entry) => {
         (entry.guests || []).forEach((g) => {
-          lines.push(["Confirmado", csvCell(g.name), csvCell(g.ageGroup || "Maior de 7 anos"), 1, "", csvCell(formatDatePt(entry.createdAt))].join(";"));
+          rows.push(["Confirmado", entry.createdAt || "", g.name || "", "1", ""]);
         });
       });
-      store.cancelled.forEach((entry) => {
-        lines.push(["Cancelado", csvCell(entry.name), csvCell(entry.ageGroup || "Maior de 7 anos"), entry.count || 1, csvCell(entry.reason || ""), csvCell(formatDatePt(entry.createdAt))].join(";"));
+      store.cancelled.forEach((item) => {
+        rows.push(["Cancelado", item.createdAt || "", item.name || "", String(item.count || 1), item.reason || ""]);
       });
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -825,87 +824,59 @@
       URL.revokeObjectURL(url);
     });
 
-    document.querySelectorAll("[data-open-rsvp]").forEach((b) => b.addEventListener("click", () => {
-      rsvpModal.hidden = false;
-      document.querySelector("#rsvpFeedback").hidden = true;
-    }));
-    document.querySelector("#closePayment").addEventListener("click", () => { paymentModal.hidden = true; });
-    document.querySelector("#closeRsvp").addEventListener("click", () => { rsvpModal.hidden = true; });
-
-    document.querySelector("#openCancelFromRsvp").addEventListener("click", () => {
-      rsvpModal.hidden = true;
-      cancelModal.hidden = false;
-      document.querySelector("#cancelFeedback").hidden = true;
-    });
-    document.querySelector("#closeCancel").addEventListener("click", () => {
-      cancelModal.hidden = true;
-      rsvpModal.hidden = false;
-    });
-
     document.querySelector("#rsvpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const qty = Math.min(5, Math.max(1, Number(guestCountSelect.value) || 1));
+      const qty = Math.min(7, Math.max(1, Number(guestCountSelect.value) || 1));
       const guests = [];
       for (let i = 1; i <= qty; i++) {
-        guests.push({
-          name: (document.querySelector(`#guestName_${i}`)?.value || "").trim(),
-          ageGroup: document.querySelector(`#guestAge_${i}`)?.value || "Maior de 7 anos"
-        });
+        const name = document.querySelector(`#guestName_${i}`).value.trim();
+        guests.push({ name, ageGroup: "Maior de 7 anos" });
       }
-      const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, guests, createdAt: new Date().toISOString() };
+      const entry = { createdAt: new Date().toISOString(), guests };
       const store = loadStore();
       store.confirmed.push(entry);
       saveStore(store);
-      await syncToCloud({ type: "confirm", id: entry.id, guests });
+
+      await syncToCloud({ action: "confirm", ...entry });
 
       const fb = document.querySelector("#rsvpFeedback");
-      fb.textContent = `Presença confirmada para ${guests.length} pessoa(s): ${guests.map((g) => `${g.name} (${g.ageGroup})`).join(", ")}.`;
+      fb.textContent = "Presença confirmada com sucesso!";
       fb.hidden = false;
+      e.target.reset();
+      renderGuestFields(1);
       if (adminAuthenticated) renderAdminDashboard(false);
     });
 
     document.querySelector("#cancelForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.querySelector("#cancelName").value.trim();
-      const ageGroup = document.querySelector("#cancelAgeGroup").value || "Maior de 7 anos";
-      const count = Number(document.querySelector("#cancelCount").value) || 1;
+      const count = Math.min(7, Math.max(1, Number(document.querySelector("#cancelCount").value) || 1));
       const reason = document.querySelector("#cancelReason").value.trim();
+      const item = { createdAt: new Date().toISOString(), name, count, reason };
 
-      const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name, ageGroup, count, reason, createdAt: new Date().toISOString() };
       let store = loadStore();
-      store.cancelled.push(entry);
+      store.cancelled.push(item);
       store = removeCancelledFromConfirmed(store, name);
       saveStore(store);
-      await syncToCloud({ type: "cancel", id: entry.id, name, ageGroup, count, reason });
+
+      await syncToCloud({ action: "cancel", ...item });
 
       const fb = document.querySelector("#cancelFeedback");
-      fb.textContent = `Cancelamento registrado para ${name} (${ageGroup}, ${count} pessoa(s)). O nome já foi removido da lista de quem vai.`;
+      fb.textContent = "Cancelamento registrado.";
       fb.hidden = false;
-      document.querySelector("#cancelForm").reset();
+      e.target.reset();
       if (adminAuthenticated) renderAdminDashboard(false);
     });
 
-    let audioCtx, timer;
-    document.querySelector("#musicToggle").addEventListener("click", async () => {
-      try {
-        if (timer) { clearInterval(timer); timer = null; await audioCtx?.suspend(); return; }
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        audioCtx ??= new Ctx();
-        await audioCtx.resume();
-        const notes = [392, 440, 523.25, 440];
-        let i = 0;
-        const play = () => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.frequency.value = notes[i++ % notes.length];
-          gain.gain.value = 0.03;
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.4);
-        };
-        play();
-        timer = setInterval(play, 760);
-      } catch (_) {}
+    const musicToggle = document.querySelector("#musicToggle");
+    let audioCtx = null;
+    musicToggle.addEventListener("click", () => {
+      const playing = musicToggle.getAttribute("aria-pressed") === "true";
+      musicToggle.setAttribute("aria-pressed", String(!playing));
+      musicToggle.setAttribute("aria-label", !playing ? "Pausar música" : "Tocar música");
+      if (!playing && !audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
     });
   </script>
 </body>
