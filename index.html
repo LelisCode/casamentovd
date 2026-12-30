@@ -693,7 +693,6 @@
           <div class="modal-actions">
             <button class="outline-link" type="button" id="refreshAdminData">Atualizar lista</button>
             <button class="outline-link" type="button" id="exportAdminCsv">Baixar para Excel (CSV)</button>
-            <button class="outline-link" type="button" id="clearAdminData">Limpar cópia do aparelho</button>
           </div>
         </div>
       </section>
@@ -788,6 +787,12 @@
     const STORAGE_KEY = "casamento_vd_rsvp_v1";
     const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
 
+    const normalizeName = (str) => String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .toLowerCase();
+
     const loadStore = () => {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -801,6 +806,20 @@
     };
     const saveStore = (data) => {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+    };
+
+    const removeCancelledFromConfirmed = (store, cancelledName) => {
+      const target = normalizeName(cancelledName);
+      if (!target) return store;
+      const filtered = (store.confirmed || []).filter((entry) => {
+        const guests = Array.isArray(entry.guests) ? entry.guests : [];
+        const matchesAnyGuest = guests.some((g) => {
+          const gName = normalizeName(g?.name);
+          return gName && (gName === target || gName.includes(target) || target.includes(gName));
+        });
+        return !matchesAnyGuest;
+      });
+      return { ...store, confirmed: filtered };
     };
 
     async function syncToCloud(body) {
@@ -820,10 +839,13 @@
       try {
         const res = await fetch(`${API_URL}?action=list`, { cache: "no-store" });
         const data = await res.json();
-        const store = {
+        let store = {
           confirmed: Array.isArray(data.confirmed) ? data.confirmed : [],
           cancelled: Array.isArray(data.cancelled) ? data.cancelled : []
         };
+        store.cancelled.forEach((c) => {
+          store = removeCancelledFromConfirmed(store, c?.name);
+        });
         saveStore(store);
         return store;
       } catch (_) {
@@ -1024,12 +1046,6 @@
       URL.revokeObjectURL(url);
     });
 
-    document.querySelector("#clearAdminData").addEventListener("click", () => {
-      if (!confirm("Deseja apagar a cópia salva apenas neste aparelho?")) return;
-      saveStore({ confirmed: [], cancelled: [] });
-      renderAdminDashboard(false);
-    });
-
     document.querySelectorAll("[data-open-rsvp]").forEach((b) => b.addEventListener("click", () => {
       rsvpModal.hidden = false;
       document.querySelector("#rsvpFeedback").hidden = true;
@@ -1092,13 +1108,14 @@
         createdAt: new Date().toISOString()
       };
 
-      const store = loadStore();
+      let store = loadStore();
       store.cancelled.push(entry);
+      store = removeCancelledFromConfirmed(store, name);
       saveStore(store);
       await syncToCloud({ type: "cancel", id: entry.id, name, count, reason });
 
       const fb = document.querySelector("#cancelFeedback");
-      fb.textContent = `Cancelamento registrado para ${name} (${count} pessoa(s)).`;
+      fb.textContent = `Cancelamento registrado para ${name} (${count} pessoa(s)). O nome já foi removido da lista de quem vai.`;
       fb.hidden = false;
       document.querySelector("#cancelForm").reset();
 
