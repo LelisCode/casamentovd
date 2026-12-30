@@ -39,7 +39,6 @@
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    /* Capa limpa com navegação tipográfica sem caixas nem fundo */
     .splash-hero {
       position: relative;
       width: 100%;
@@ -123,7 +122,6 @@
       outline: none;
     }
 
-    /* Contagem regressiva e versículo com imagem de fundo papel.png */
     .countdown-section {
       position: relative;
       padding: 68px 24px;
@@ -222,18 +220,13 @@
       background: rgba(99, 107, 47, .1);
       outline: none;
     }
-    .outline-link svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
+    .outline-link svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .section { padding: 76px 24px; }
     .section--sage-light {
       background: color-mix(in srgb, var(--sage) 42%, var(--paper));
       border-bottom: 1px solid var(--line);
     }
-    .section--sage { background: var(--sage); }
     .section--grad { background: linear-gradient(180deg, var(--paper), var(--sage-soft)); }
     .inner { width: min(100%, 960px); margin: 0 auto; }
     .heading { margin: 0; color: var(--olive-dark); font: 500 2.3rem/1.05 var(--serif); text-align: center; }
@@ -249,25 +242,14 @@
       text-align: center;
       box-shadow: 0 10px 26px rgba(67, 73, 31, .08);
     }
-    .info-box p {
-      margin: 0 0 8px;
-      color: var(--olive-dark);
-      font-size: 1rem;
-    }
-    .info-box .info-address {
-      margin-bottom: 22px;
-      color: var(--muted);
-      font-size: .95rem;
-    }
+    .info-box p { margin: 0 0 8px; color: var(--olive-dark); font-size: 1rem; }
+    .info-box .info-address { margin-bottom: 22px; color: var(--muted); font-size: .95rem; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card, .gift-card, .photo-card {
+    .gift-card, .photo-card {
       display: flex; flex-direction: column; border-radius: 18px;
       border: 1px solid var(--line); background: #fff; overflow: hidden; margin: 0;
     }
-    .card { padding: 24px 20px; background: var(--paper); }
-    .card h3 { margin: 0 0 10px; color: var(--olive-dark); font: 500 1.55rem/1.05 var(--serif); }
-    .card p { flex: 1; margin: 0 0 20px; color: var(--muted); font-size: .86rem; }
     .photo-card img { width: 100%; height: 225px; object-fit: cover; }
     .photo-card figcaption { padding: 13px 16px; color: var(--olive-dark); font-size: .82rem; font-weight: 500; }
     .gift-card img { width: 100%; height: 176px; object-fit: cover; }
@@ -317,85 +299,37 @@
       text-transform: uppercase;
       color: var(--olive-dark);
     }
-    .guest-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 10px;
-      align-items: end;
-    }
-    .rsvp-asterisk {
-      margin: 12px 0 0;
-      font-size: .78rem;
-      color: var(--olive-dark);
-      font-weight: 500;
-    }
+    .guest-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: end; }
+    .rsvp-asterisk { margin: 12px 0 0; font-size: .78rem; color: var(--olive-dark); font-weight: 500; }
     .modal-sublinks {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
     }
     .link-btn {
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--olive-dark);
-      font-size: .82rem;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
+      padding: 0; border: 0; background: transparent; color: var(--olive-dark);
+      font-size: .82rem; font-weight: 600; text-decoration: underline; cursor: pointer;
     }
     .feedback-msg {
-      margin: 14px 0 0;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--sage-soft);
-      border: 1px solid var(--line);
-      color: var(--olive-dark);
-      font-size: .85rem;
-      font-weight: 500;
+      margin: 14px 0 0; padding: 10px 14px; border-radius: 12px;
+      background: var(--sage-soft); border: 1px solid var(--line); color: var(--olive-dark);
+      font-size: .85rem; font-weight: 500;
     }
     .admin-panel {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .92);
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .92);
     }
-    .admin-summary {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .admin-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
     .admin-stat {
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--sage-soft);
-      border: 1px solid var(--line);
-      text-align: center;
+      padding: 10px; border-radius: 12px; background: var(--sage-soft);
+      border: 1px solid var(--line); text-align: center;
     }
-    .admin-stat strong {
-      display: block;
-      font-size: 1.15rem;
-      color: var(--olive-dark);
-    }
-    .admin-stat span {
-      font-size: .72rem;
-      color: var(--muted);
-    }
+    .admin-stat strong { display: block; font-size: 1.15rem; color: var(--olive-dark); }
+    .admin-stat span { font-size: .72rem; color: var(--muted); }
     .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .admin-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .admin-item {
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      font-size: .84rem;
+      padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--paper); font-size: .84rem;
     }
     .admin-item ul { margin: 6px 0 0; padding-left: 18px; }
     .admin-meta { color: var(--muted); font-size: .74rem; margin-top: 4px; }
@@ -403,102 +337,27 @@
 
     @media (max-width: 900px) {
       .grid-3 { grid-template-columns: 1fr; gap: 16px; }
-      .splash-hero {
-        aspect-ratio: 4 / 3;
-        min-height: 250px;
-        max-height: 62dvh;
-      }
+      .splash-hero { aspect-ratio: 4 / 3; min-height: 250px; max-height: 62dvh; }
       .splash-hero::before { height: 118px; }
       .splash-hero > img { object-position: 82% center; }
       .hero-overlay-nav {
         top: calc(8px + env(safe-area-inset-top));
         left: calc(10px + env(safe-area-inset-left));
         right: calc(10px + env(safe-area-inset-right));
-        align-items: center;
-        justify-content: space-between;
         gap: 8px;
       }
-      .hero-monogram img {
-        width: auto;
-        height: 36px;
-        max-height: 36px;
-        max-width: 84px;
-        object-fit: contain;
-      }
-      .hero-links {
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 4px 8px;
-        margin-right: 0;
-        overflow: visible;
-        max-width: calc(100% - 92px);
-      }
-      .hero-btn {
-        font-size: clamp(.52rem, 1.5vw, .62rem);
-        letter-spacing: .04em;
-        padding: 2px 0;
-        white-space: nowrap;
-      }
-
-      /* Contagem regressiva em uma linha só em iPhone 11 e demais celulares */
+      .hero-monogram img { width: auto; height: 36px; max-height: 36px; max-width: 84px; object-fit: contain; }
+      .hero-links { flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; max-width: calc(100% - 92px); }
+      .hero-btn { font-size: clamp(.52rem, 1.5vw, .62rem); letter-spacing: .04em; padding: 2px 0; }
       .countdown-section { padding: clamp(28px, 7vw, 44px) clamp(10px, 3vw, 18px); }
-      .countdown-inner {
-        padding: clamp(18px, 4.5vw, 26px) clamp(10px, 2.8vw, 18px);
-        border-radius: 16px;
-      }
-      .countdown-title {
-        font-size: clamp(.68rem, 2.3vw, .9rem);
-        letter-spacing: .1em;
-        margin-bottom: clamp(14px, 4vw, 22px);
-      }
-      .countdown-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: clamp(5px, 1.6vw, 10px);
-      }
-      .countdown-bubble {
-        padding: clamp(11px, 3.2vw, 18px) 3px;
-        border-width: 1.5px;
-        box-shadow: 0 6px 14px rgba(67, 73, 31, .16);
-      }
+      .countdown-inner { padding: clamp(18px, 4.5vw, 26px) clamp(10px, 2.8vw, 18px); border-radius: 16px; }
+      .countdown-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(5px, 1.6vw, 10px); }
+      .countdown-bubble { padding: clamp(11px, 3.2vw, 18px) 3px; }
       .countdown-value { font-size: clamp(1.05rem, 4.5vw, 1.7rem); }
-      .countdown-label {
-        font-size: clamp(.46rem, 1.45vw, .6rem);
-        letter-spacing: .04em;
-        margin-top: 3px;
-      }
-      .countdown-verse {
-        margin: clamp(18px, 5vw, 28px) auto 0;
-        padding-top: clamp(14px, 4vw, 20px);
-      }
+      .countdown-label { font-size: clamp(.46rem, 1.45vw, .6rem); }
       .countdown-verse p { font-size: clamp(1.48rem, 6.4vw, 2.25rem); }
-
-      .section { padding: clamp(38px, 9vw, 56px) clamp(12px, 3.8vw, 20px); }
-      .heading { font-size: clamp(1.65rem, 6.2vw, 2.1rem); }
-      .info-box { padding: clamp(20px, 5vw, 28px) clamp(14px, 4vw, 22px); }
-      .photo-card img { height: clamp(175px, 52vw, 220px); }
-      .contact { padding: clamp(36px, 8vw, 48px) clamp(12px, 3.8vw, 20px); }
-      footer {
-        padding: 16px calc(64px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
-        overflow-wrap: anywhere;
-      }
-      .music-toggle {
-        width: 42px;
-        height: 42px;
-        right: calc(12px + env(safe-area-inset-right));
-        bottom: calc(16px + env(safe-area-inset-bottom));
-        font-size: 1.05rem;
-      }
       .guest-row { grid-template-columns: 1fr; }
       .admin-summary { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 430px) {
-      .splash-hero { aspect-ratio: 16 / 11; }
-      .splash-hero > img { object-position: 86% center; }
-      .hero-monogram img { height: 32px; max-height: 32px; max-width: 74px; }
-      .hero-links { max-width: calc(100% - 82px); gap: 3px 6px; }
-      .countdown-grid { gap: 5px; }
-      .countdown-bubble { padding: 11px 2px; }
     }
   </style>
 </head>
@@ -520,35 +379,19 @@
           <button class="hero-btn" type="button" data-open-rsvp>Confirme sua presença</button>
         </div>
       </nav>
-      <img
-        id="heroCover"
-        src="./nossa%20hist%C3%B3ria.png"
-        alt="Capa do casamento de Victor e Danieli">
+      <img id="heroCover" src="./nossa%20hist%C3%B3ria.png" alt="Capa do casamento de Victor e Danieli">
     </section>
 
     <section class="countdown-section" id="contagem" aria-label="Contagem regressiva">
       <div class="countdown-inner">
         <h2 class="countdown-title">CONTAGEM REGRESSIVA PARA O GRANDE DIA</h2>
         <div class="countdown-grid" role="timer" aria-live="polite">
-          <div class="countdown-bubble">
-            <span class="countdown-value" id="cdDays">000</span>
-            <span class="countdown-label">Dias</span>
-          </div>
-          <div class="countdown-bubble">
-            <span class="countdown-value" id="cdHours">00</span>
-            <span class="countdown-label">Horas</span>
-          </div>
-          <div class="countdown-bubble">
-            <span class="countdown-value" id="cdMinutes">00</span>
-            <span class="countdown-label">Minutos</span>
-          </div>
-          <div class="countdown-bubble">
-            <span class="countdown-value" id="cdSeconds">00</span>
-            <span class="countdown-label">Segundos</span>
-          </div>
+          <div class="countdown-bubble"><span class="countdown-value" id="cdDays">000</span><span class="countdown-label">Dias</span></div>
+          <div class="countdown-bubble"><span class="countdown-value" id="cdHours">00</span><span class="countdown-label">Horas</span></div>
+          <div class="countdown-bubble"><span class="countdown-value" id="cdMinutes">00</span><span class="countdown-label">Minutos</span></div>
+          <div class="countdown-bubble"><span class="countdown-value" id="cdSeconds">00</span><span class="countdown-label">Segundos</span></div>
         </div>
       </div>
-
       <blockquote class="countdown-verse" id="historia">
         <p>Eu sou do meu amado, e o meu amado é meu</p>
         <cite>Cânticos 6:3</cite>
@@ -561,16 +404,7 @@
         <div class="info-box">
           <p><strong>Localização da cerimônia:</strong> A Casa Eventos Sunset</p>
           <p class="info-address">Rua Quaresmeiras, 1800</p>
-          <a
-            class="outline-link"
-            href="https://www.google.com/maps/search/?api=1&amp;query=A%20Casa%20Eventos%20Sunset%2C%20Rua%20Quaresmeiras%2C%201800"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path>
-              <circle cx="12" cy="9.5" r="2.5"></circle>
-            </svg>
+          <a class="outline-link" href="https://www.google.com/maps/search/?api=1&amp;query=A%20Casa%20Eventos%20Sunset%2C%20Rua%20Quaresmeiras%2C%201800" target="_blank" rel="noopener noreferrer">
             Ver no Google Maps
           </a>
         </div>
@@ -582,18 +416,9 @@
         <h2 class="heading">Galeria de fotos</h2>
         <p class="intro">Fotos ilustrativas — substitua pelas fotografias do casal no repositório.</p>
         <div class="grid-3">
-          <figure class="photo-card">
-            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Mãos dadas num momento romântico" loading="lazy">
-            <figcaption>Um momento para guardar</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Celebração de casamento com luzes" loading="lazy">
-            <figcaption>Um dia especial</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Flores numa celebração de casamento" loading="lazy">
-            <figcaption>Detalhes cheios de carinho</figcaption>
-          </figure>
+          <figure class="photo-card"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Mãos dadas" loading="lazy"><figcaption>Um momento para guardar</figcaption></figure>
+          <figure class="photo-card"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Celebração" loading="lazy"><figcaption>Um dia especial</figcaption></figure>
+          <figure class="photo-card"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Flores" loading="lazy"><figcaption>Detalhes cheios de carinho</figcaption></figure>
         </div>
       </div>
     </section>
@@ -625,7 +450,6 @@
     </div>
   </div>
 
-  <!-- Pop-up principal de RSVP + Lista da Noiva -->
   <div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
     <div class="modal-card">
       <h2 id="rsvpTitle">Confirme a sua presença</h2>
@@ -638,11 +462,8 @@
           <option value="4">4 pessoas</option>
           <option value="5">5 pessoas</option>
         </select>
-
         <div id="guestFields" aria-live="polite"></div>
-
         <p class="rsvp-asterisk">* Lugares limitados: não é permitida a entrada de acompanhantes não confirmados na lista.</p>
-
         <div class="modal-actions">
           <button class="button" type="submit">Confirmar presença</button>
           <button class="outline-link" id="closeRsvp" type="button">Fechar</button>
@@ -670,19 +491,10 @@
         </form>
 
         <div id="adminDashboard" hidden>
-          <div class="admin-summary" aria-label="Resumo da lista">
-            <div class="admin-stat">
-              <strong id="sumTotalPeople">0</strong>
-              <span>Confirmados</span>
-            </div>
-            <div class="admin-stat">
-              <strong id="sumAdults">0</strong>
-              <span>Maiores de 7 anos</span>
-            </div>
-            <div class="admin-stat">
-              <strong id="sumKids">0</strong>
-              <span>Menores de 7 anos</span>
-            </div>
+          <div class="admin-summary">
+            <div class="admin-stat"><strong id="sumTotalPeople">0</strong><span>Confirmados</span></div>
+            <div class="admin-stat"><strong id="sumAdults">0</strong><span>Maiores de 7 anos</span></div>
+            <div class="admin-stat"><strong id="sumKids">0</strong><span>Menores de 7 anos</span></div>
           </div>
 
           <div class="admin-tabs" role="tablist">
@@ -699,7 +511,6 @@
     </div>
   </div>
 
-  <!-- Pop-up dedicado para cancelar presença -->
   <div class="modal" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle" hidden>
     <div class="modal-card">
       <h2 id="cancelTitle">Cancelar presença</h2>
@@ -747,27 +558,13 @@
 
     const updateCountdown = () => {
       const diff = Math.max(0, weddingDate.getTime() - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      elDays.textContent = String(days).padStart(2, "0");
-      elHours.textContent = String(hours).padStart(2, "0");
-      elMinutes.textContent = String(minutes).padStart(2, "0");
-      elSeconds.textContent = String(seconds).padStart(2, "0");
+      elDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      elHours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      elMinutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      elSeconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
     };
     updateCountdown();
     setInterval(updateCountdown, 1000);
-
-    document.querySelectorAll('.hero-overlay-nav a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", (e) => {
-        const target = document.querySelector(link.getAttribute("href"));
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
 
     const gifts = [
       { name: "Uma cueca nova", price: 200, image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80" },
@@ -789,7 +586,7 @@
       giftGrid.append(card);
     });
 
-    const STORAGE_KEY = "casamento_vd_rsvp_v1";
+    const STORAGE_KEY = "casamento_vd_rsvp_v2";
     const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
 
     const normalizeName = (str) => String(str || "")
@@ -816,15 +613,21 @@
     const removeCancelledFromConfirmed = (store, cancelledName) => {
       const target = normalizeName(cancelledName);
       if (!target) return store;
-      const filtered = (store.confirmed || []).filter((entry) => {
+
+      const updated = (store.confirmed || []).reduce((acc, entry) => {
         const guests = Array.isArray(entry.guests) ? entry.guests : [];
-        const matchesAnyGuest = guests.some((g) => {
+        const remaining = guests.filter((g) => {
           const gName = normalizeName(g?.name);
-          return gName && (gName === target || gName.includes(target) || target.includes(gName));
+          if (!gName) return true;
+          return !(gName === target || gName.includes(target) || target.includes(gName));
         });
-        return !matchesAnyGuest;
-      });
-      return { ...store, confirmed: filtered };
+        if (remaining.length > 0) {
+          acc.push({ ...entry, guests: remaining });
+        }
+        return acc;
+      }, []);
+
+      return { ...store, confirmed: updated };
     };
 
     async function syncToCloud(body) {
@@ -888,7 +691,6 @@
         guestFields.append(block);
       }
     };
-
     renderGuestFields(guestCountSelect.value);
     guestCountSelect.addEventListener("change", () => renderGuestFields(guestCountSelect.value));
 
@@ -904,26 +706,17 @@
     let activeTab = "confirmed";
 
     const formatDatePt = (iso) => {
-      try {
-        return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-      } catch (_) {
-        return iso;
-      }
+      try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); }
+      catch (_) { return iso; }
     };
-
     const escapeHtml = (str) => String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     const renderAdminDashboard = async (fromCloud = false) => {
       if (!adminAuthenticated) return;
       const store = fromCloud ? await loadCloudStore() : loadStore();
 
-      let totalPeople = 0;
-      let adults = 0;
-      let kids = 0;
+      let totalPeople = 0, adults = 0, kids = 0;
       store.confirmed.forEach((entry) => {
         (entry.guests || []).forEach((g) => {
           totalPeople += 1;
@@ -942,8 +735,6 @@
 
       tabConfirmed.className = activeTab === "confirmed" ? "button" : "outline-link";
       tabCancelled.className = activeTab === "cancelled" ? "button" : "outline-link";
-      tabConfirmed.setAttribute("aria-selected", String(activeTab === "confirmed"));
-      tabCancelled.setAttribute("aria-selected", String(activeTab === "cancelled"));
 
       adminList.innerHTML = "";
       if (activeTab === "confirmed") {
@@ -955,13 +746,9 @@
           const li = document.createElement("li");
           li.className = "admin-item";
           const items = (entry.guests || [])
-            .map((g) => `<li><strong>${escapeHtml(g.name)}</strong> — ${escapeHtml(g.ageGroup)}</li>`)
+            .map((g) => `<li><strong>${escapeHtml(g.name)}</strong> — ${escapeHtml(g.ageGroup || "Maior de 7 anos")}</li>`)
             .join("");
-          li.innerHTML = `
-            <div><strong>Grupo com ${entry.guests.length} pessoa(s)</strong></div>
-            <ul>${items}</ul>
-            <div class="admin-meta">Confirmado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
-          `;
+          li.innerHTML = `<div><strong>Grupo com ${entry.guests.length} pessoa(s)</strong></div><ul>${items}</ul><div class="admin-meta">Confirmado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>`;
           adminList.append(li);
         });
       } else {
@@ -972,9 +759,9 @@
         store.cancelled.slice().reverse().forEach((entry) => {
           const li = document.createElement("li");
           li.className = "admin-item";
-          const ageLabel = entry.ageGroup ? ` · ${escapeHtml(entry.ageGroup)}` : "";
+          const ageLabel = entry.ageGroup || "Maior de 7 anos";
           li.innerHTML = `
-            <div><strong>${escapeHtml(entry.name)}</strong> (${entry.count} pessoa(s)${ageLabel})</div>
+            <div><strong>${escapeHtml(entry.name)}</strong> — ${escapeHtml(ageLabel)} (${entry.count} pessoa(s))</div>
             ${entry.reason ? `<div style="margin-top:4px;">Recado: ${escapeHtml(entry.reason)}</div>` : ""}
             <div class="admin-meta">Cancelado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
           `;
@@ -1023,25 +810,11 @@
       const lines = ["Status;Nome;Faixa etaria;Quantidade;Recado;Data"];
       store.confirmed.forEach((entry) => {
         (entry.guests || []).forEach((g) => {
-          lines.push([
-            "Confirmado",
-            csvCell(g.name),
-            csvCell(g.ageGroup),
-            1,
-            "",
-            csvCell(formatDatePt(entry.createdAt))
-          ].join(";"));
+          lines.push(["Confirmado", csvCell(g.name), csvCell(g.ageGroup || "Maior de 7 anos"), 1, "", csvCell(formatDatePt(entry.createdAt))].join(";"));
         });
       });
       store.cancelled.forEach((entry) => {
-        lines.push([
-          "Cancelado",
-          csvCell(entry.name),
-          csvCell(entry.ageGroup || ""),
-          entry.count || 1,
-          csvCell(entry.reason || ""),
-          csvCell(formatDatePt(entry.createdAt))
-        ].join(";"));
+        lines.push(["Cancelado", csvCell(entry.name), csvCell(entry.ageGroup || "Maior de 7 anos"), entry.count || 1, csvCell(entry.reason || ""), csvCell(formatDatePt(entry.createdAt))].join(";"));
       });
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -1074,20 +847,12 @@
       const qty = Math.min(5, Math.max(1, Number(guestCountSelect.value) || 1));
       const guests = [];
       for (let i = 1; i <= qty; i++) {
-        const nameInput = document.querySelector(`#guestName_${i}`);
-        const ageSelect = document.querySelector(`#guestAge_${i}`);
         guests.push({
-          name: (nameInput?.value || "").trim(),
-          ageGroup: ageSelect?.value || "Maior de 7 anos"
+          name: (document.querySelector(`#guestName_${i}`)?.value || "").trim(),
+          ageGroup: document.querySelector(`#guestAge_${i}`)?.value || "Maior de 7 anos"
         });
       }
-
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        guests,
-        createdAt: new Date().toISOString()
-      };
-
+      const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, guests, createdAt: new Date().toISOString() };
       const store = loadStore();
       store.confirmed.push(entry);
       saveStore(store);
@@ -1096,7 +861,6 @@
       const fb = document.querySelector("#rsvpFeedback");
       fb.textContent = `Presença confirmada para ${guests.length} pessoa(s): ${guests.map((g) => `${g.name} (${g.ageGroup})`).join(", ")}.`;
       fb.hidden = false;
-
       if (adminAuthenticated) renderAdminDashboard(false);
     });
 
@@ -1107,15 +871,7 @@
       const count = Number(document.querySelector("#cancelCount").value) || 1;
       const reason = document.querySelector("#cancelReason").value.trim();
 
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        name,
-        ageGroup,
-        count,
-        reason,
-        createdAt: new Date().toISOString()
-      };
-
+      const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name, ageGroup, count, reason, createdAt: new Date().toISOString() };
       let store = loadStore();
       store.cancelled.push(entry);
       store = removeCancelledFromConfirmed(store, name);
@@ -1126,7 +882,6 @@
       fb.textContent = `Cancelamento registrado para ${name} (${ageGroup}, ${count} pessoa(s)). O nome já foi removido da lista de quem vai.`;
       fb.hidden = false;
       document.querySelector("#cancelForm").reset();
-
       if (adminAuthenticated) renderAdminDashboard(false);
     });
 
