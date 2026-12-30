@@ -346,27 +346,17 @@
         top: calc(8px + env(safe-area-inset-top));
         left: calc(10px + env(safe-area-inset-left));
         right: calc(10px + env(safe-area-inset-right));
-        align-items: flex-start;
-        justify-content: space-between;
         gap: 8px;
       }
       .hero-monogram img { width: auto; height: 36px; max-height: 36px; max-width: 84px; object-fit: contain; }
       .hero-links {
-        display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
-        align-content: flex-start;
-        gap: 4px 10px;
-        margin-right: 0;
-        max-width: 245px;
+        margin-left: auto;
+        gap: 4px 12px;
+        max-width: calc(100% - 76px);
       }
-      .hero-btn {
-        font-size: .58rem;
-        letter-spacing: .06em;
-        line-height: 1.25;
-        padding: 2px 0;
-        text-align: right;
-      }
+      .hero-btn { font-size: clamp(.56rem, 1.8vw, .68rem); letter-spacing: .06em; padding: 2px 0; }
       .countdown-section { padding: clamp(28px, 7vw, 44px) clamp(10px, 3vw, 18px); }
       .countdown-inner { padding: clamp(18px, 4.5vw, 26px) clamp(10px, 2.8vw, 18px); border-radius: 16px; }
       .countdown-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(5px, 1.6vw, 10px); }
