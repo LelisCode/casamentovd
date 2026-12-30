@@ -313,6 +313,9 @@
       background: var(--sage-soft); border: 1px solid var(--line); color: var(--olive-dark);
       font-size: .85rem; font-weight: 500;
     }
+    .feedback-msg--error {
+      background: #fbeae6; border-color: #d69c90; color: #8c2d19;
+    }
     .admin-panel {
       margin-top: 16px; padding: 16px; border-radius: 14px;
       border: 1px solid var(--line); background: rgba(255, 255, 255, .92);
@@ -452,7 +455,7 @@
     <div class="modal-card">
       <h2 id="rsvpTitle">Confirme a sua presença</h2>
       <form id="rsvpForm">
-        <label for="guestCount">Quantas pessoas vão? (até 7)</label>
+        <label for="guestCount">Quantas pessoas vão?</label>
         <select id="guestCount">
           <option value="1">1 pessoa</option>
           <option value="2">2 pessoas</option>
@@ -481,7 +484,7 @@
         <h3 style="margin:0;color:var(--olive-dark);font:600 .95rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;">Acesso dos noivos</h3>
         <form id="adminLoginForm">
           <label for="adminUser">Nome de acesso</label>
-          <input id="adminUser" type="text" autocomplete="username" required>
+          <input id="adminUser" type="text" autocomplete="username" placeholder="Danieli Lelis ou Vitor Leandro" required>
           <label for="adminPass">Senha</label>
           <input id="adminPass" type="password" autocomplete="current-password" required>
           <div class="modal-actions">
@@ -518,7 +521,7 @@
       <form id="cancelForm">
         <label for="cancelName">Seu nome completo</label>
         <input id="cancelName" type="text" required>
-        <label for="cancelCount">Quantas pessoas vão cancelar? (até 7)</label>
+        <label for="cancelCount">Quantas pessoas vão cancelar?</label>
         <select id="cancelCount">
           <option value="1">1 pessoa</option>
           <option value="2">2 pessoas</option>
@@ -584,30 +587,73 @@
     });
     document.querySelector("#closePayment").addEventListener("click", () => { paymentModal.hidden = true; });
 
-    const STORAGE_KEY = "casamento_vd_rsvp_v3";
+    const STORAGE_KEY = "casamento_vd_rsvp_v4";
     const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
-    const ADMIN_USER = "noivos";
-    const ADMIN_PASS = "victordanieli2027";
+    const ADMIN_USERS = ["danieli lelis", "vitor leandro"];
+    const ADMIN_PASS = "D@ni55cssmile22";
 
     const normalizeName = (str) => String(str || "")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
       .trim()
       .toLowerCase();
+
+    const getConfirmedNameSet = (store) => {
+      const set = new Set();
+      (store.confirmed || []).forEach((entry) => {
+        (entry.guests || []).forEach((g) => {
+          const norm = normalizeName(g?.name);
+          if (norm) set.add(norm);
+        });
+      });
+      return set;
+    };
+
+    const deduplicateStore = (store) => {
+      const seenConfirmed = new Set();
+      const confirmed = (store.confirmed || []).reduce((acc, entry) => {
+        const guests = [];
+        (entry.guests || []).forEach((g) => {
+          const cleanName = String(g?.name || "").replace(/\s+/g, " ").trim();
+          const norm = normalizeName(cleanName);
+          if (!norm || seenConfirmed.has(norm)) return;
+          seenConfirmed.add(norm);
+          guests.push({ name: cleanName, ageGroup: "Maior de 7 anos" });
+        });
+        if (guests.length > 0) {
+          acc.push({ ...entry, guests });
+        }
+        return acc;
+      }, []);
+
+      const seenCancelled = new Set();
+      const cancelled = (store.cancelled || []).reduce((acc, item) => {
+        const cleanName = String(item?.name || "").replace(/\s+/g, " ").trim();
+        const norm = normalizeName(cleanName);
+        const key = `${norm}|${Number(item?.count) || 1}`;
+        if (!norm || seenCancelled.has(key)) return acc;
+        seenCancelled.add(key);
+        acc.push({ ...item, name: cleanName });
+        return acc;
+      }, []);
+
+      return { confirmed, cancelled };
+    };
 
     const loadStore = () => {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return {
+        return deduplicateStore({
           confirmed: Array.isArray(parsed.confirmed) ? parsed.confirmed : [],
           cancelled: Array.isArray(parsed.cancelled) ? parsed.cancelled : []
-        };
+        });
       } catch (_) {
         return { confirmed: [], cancelled: [] };
       }
     };
     const saveStore = (data) => {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(deduplicateStore(data))); } catch (_) {}
     };
 
     const removeCancelledFromConfirmed = (store, cancelledName) => {
@@ -616,11 +662,7 @@
 
       const updated = (store.confirmed || []).reduce((acc, entry) => {
         const guests = Array.isArray(entry.guests) ? entry.guests : [];
-        const remaining = guests.filter((g) => {
-          const gName = normalizeName(g?.name);
-          if (!gName) return true;
-          return !(gName === target || gName.includes(target) || target.includes(gName));
-        });
+        const remaining = guests.filter((g) => normalizeName(g?.name) !== target);
         if (remaining.length > 0) {
           acc.push({ ...entry, guests: remaining });
         }
@@ -654,6 +696,7 @@
         store.cancelled.forEach((c) => {
           store = removeCancelledFromConfirmed(store, c?.name);
         });
+        store = deduplicateStore(store);
         saveStore(store);
         return store;
       } catch (_) {
@@ -685,14 +728,18 @@
 
     document.querySelectorAll("[data-open-rsvp]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelector("#rsvpFeedback").hidden = true;
+        const fb = document.querySelector("#rsvpFeedback");
+        fb.hidden = true;
+        fb.classList.remove("feedback-msg--error");
         rsvpModal.hidden = false;
       });
     });
     document.querySelector("#closeRsvp").addEventListener("click", () => { rsvpModal.hidden = true; });
     document.querySelector("#openCancelFromRsvp").addEventListener("click", () => {
       rsvpModal.hidden = true;
-      document.querySelector("#cancelFeedback").hidden = true;
+      const fb = document.querySelector("#cancelFeedback");
+      fb.hidden = true;
+      fb.classList.remove("feedback-msg--error");
       cancelModal.hidden = false;
     });
     document.querySelector("#closeCancel").addEventListener("click", () => { cancelModal.hidden = true; });
@@ -778,9 +825,9 @@
 
     adminLoginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const user = document.querySelector("#adminUser").value.trim();
+      const user = normalizeName(document.querySelector("#adminUser").value);
       const pass = document.querySelector("#adminPass").value;
-      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+      if (ADMIN_USERS.includes(user) && pass === ADMIN_PASS) {
         adminAuthenticated = true;
         adminError.hidden = true;
         adminDashboard.hidden = false;
@@ -827,20 +874,42 @@
     document.querySelector("#rsvpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const qty = Math.min(7, Math.max(1, Number(guestCountSelect.value) || 1));
-      const guests = [];
-      for (let i = 1; i <= qty; i++) {
-        const name = document.querySelector(`#guestName_${i}`).value.trim();
-        guests.push({ name, ageGroup: "Maior de 7 anos" });
-      }
-      const entry = { createdAt: new Date().toISOString(), guests };
       const store = loadStore();
+      const existingNames = getConfirmedNameSet(store);
+      const batchNames = new Set();
+      const guests = [];
+      const duplicates = [];
+
+      for (let i = 1; i <= qty; i++) {
+        const rawName = document.querySelector(`#guestName_${i}`).value.replace(/\s+/g, " ").trim();
+        const norm = normalizeName(rawName);
+        if (!norm) continue;
+        if (existingNames.has(norm) || batchNames.has(norm)) {
+          duplicates.push(rawName);
+          continue;
+        }
+        batchNames.add(norm);
+        guests.push({ name: rawName, ageGroup: "Maior de 7 anos" });
+      }
+
+      const fb = document.querySelector("#rsvpFeedback");
+      if (guests.length === 0) {
+        fb.textContent = "Este(s) nome(s) já estão confirmados na lista (maiúsculas/minúsculas não diferenciam).";
+        fb.classList.add("feedback-msg--error");
+        fb.hidden = false;
+        return;
+      }
+
+      const entry = { createdAt: new Date().toISOString(), guests };
       store.confirmed.push(entry);
       saveStore(store);
 
       await syncToCloud({ action: "confirm", ...entry });
 
-      const fb = document.querySelector("#rsvpFeedback");
-      fb.textContent = "Presença confirmada com sucesso!";
+      fb.classList.remove("feedback-msg--error");
+      fb.textContent = duplicates.length
+        ? `Presença confirmada! Ignoramos duplicata(s): ${duplicates.join(", ")}.`
+        : "Presença confirmada com sucesso!";
       fb.hidden = false;
       e.target.reset();
       renderGuestFields(1);
@@ -849,19 +918,24 @@
 
     document.querySelector("#cancelForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.querySelector("#cancelName").value.trim();
+      const name = document.querySelector("#cancelName").value.replace(/\s+/g, " ").trim();
       const count = Math.min(7, Math.max(1, Number(document.querySelector("#cancelCount").value) || 1));
       const reason = document.querySelector("#cancelReason").value.trim();
       const item = { createdAt: new Date().toISOString(), name, count, reason };
 
       let store = loadStore();
-      store.cancelled.push(item);
       store = removeCancelledFromConfirmed(store, name);
+      const norm = normalizeName(name);
+      const alreadyCancelled = (store.cancelled || []).some((c) => normalizeName(c?.name) === norm);
+      if (!alreadyCancelled) {
+        store.cancelled.push(item);
+      }
       saveStore(store);
 
       await syncToCloud({ action: "cancel", ...item });
 
       const fb = document.querySelector("#cancelFeedback");
+      fb.classList.remove("feedback-msg--error");
       fb.textContent = "Cancelamento registrado.";
       fb.hidden = false;
       e.target.reset();
