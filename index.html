@@ -364,16 +364,38 @@
       padding: 16px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .9);
+      background: rgba(255, 255, 255, .92);
     }
-    .admin-tabs { display: flex; gap: 8px; margin-top: 12px; }
+    .admin-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .admin-stat {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .admin-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--olive-dark);
+    }
+    .admin-stat span {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .admin-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .admin-item {
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--paper);
-      font-size: .82rem;
+      font-size: .84rem;
     }
     .admin-item ul { margin: 6px 0 0; padding-left: 18px; }
     .admin-meta { color: var(--muted); font-size: .74rem; margin-top: 4px; }
@@ -467,6 +489,7 @@
         font-size: 1.05rem;
       }
       .guest-row { grid-template-columns: 1fr; }
+      .admin-summary { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 430px) {
@@ -602,12 +625,12 @@
     </div>
   </div>
 
-  <!-- Pop-up principal de RSVP + Área Admin -->
+  <!-- Pop-up principal de RSVP + Lista da Noiva -->
   <div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
     <div class="modal-card">
       <h2 id="rsvpTitle">Confirme a sua presença</h2>
       <form id="rsvpForm">
-        <label for="guestCount">Quantidade de pessoas (até 5)</label>
+        <label for="guestCount">Quantas pessoas vão? (até 5)</label>
         <select id="guestCount">
           <option value="1">1 pessoa</option>
           <option value="2">2 pessoas</option>
@@ -618,7 +641,7 @@
 
         <div id="guestFields" aria-live="polite"></div>
 
-        <p class="rsvp-asterisk">* É proibido levar acompanhantes não convidados ou não confirmados nesta lista.</p>
+        <p class="rsvp-asterisk">* Lugares limitados: não é permitida a entrada de acompanhantes não confirmados na lista.</p>
 
         <div class="modal-actions">
           <button class="button" type="submit">Confirmar presença</button>
@@ -628,34 +651,49 @@
       <p class="feedback-msg" id="rsvpFeedback" hidden></p>
 
       <div class="modal-sublinks">
-        <button class="link-btn" type="button" id="openCancelFromRsvp">Deseja cancelar a presença?</button>
-        <button class="link-btn" type="button" id="toggleAdminSection">Área Admin</button>
+        <button class="link-btn" type="button" id="openCancelFromRsvp">Precisa cancelar a presença?</button>
+        <button class="link-btn" type="button" id="toggleAdminSection">Lista da noiva</button>
       </div>
 
-      <section class="admin-panel" id="adminSection" hidden aria-label="Área administrativa">
-        <h3 style="margin:0;color:var(--olive-dark);font:600 .9rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;">Acesso restrito — Noiva</h3>
+      <section class="admin-panel" id="adminSection" hidden aria-label="Lista da noiva">
+        <h3 style="margin:0;color:var(--olive-dark);font:600 .95rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;">Lista de convidados — Noiva</h3>
         <form id="adminLoginForm">
-          <label for="adminUser">Usuário</label>
+          <label for="adminUser">Nome de acesso</label>
           <input id="adminUser" type="text" autocomplete="username" required>
           <label for="adminPass">Senha</label>
           <input id="adminPass" type="password" autocomplete="current-password" required>
           <div class="modal-actions">
-            <button class="button" type="submit">Entrar</button>
+            <button class="button" type="submit">Ver lista</button>
             <button class="outline-link" type="button" id="adminLogout" hidden>Sair</button>
           </div>
           <p class="admin-error" id="adminError" hidden></p>
         </form>
 
         <div id="adminDashboard" hidden>
+          <div class="admin-summary" aria-label="Resumo da lista">
+            <div class="admin-stat">
+              <strong id="sumTotalPeople">0</strong>
+              <span>Confirmados</span>
+            </div>
+            <div class="admin-stat">
+              <strong id="sumAdults">0</strong>
+              <span>Maiores de 7 anos</span>
+            </div>
+            <div class="admin-stat">
+              <strong id="sumKids">0</strong>
+              <span>Menores de 7 anos</span>
+            </div>
+          </div>
+
           <div class="admin-tabs" role="tablist">
-            <button class="button" type="button" id="tabConfirmed" role="tab" aria-selected="true">Presenças (0)</button>
-            <button class="outline-link" type="button" id="tabCancelled" role="tab" aria-selected="false">Cancelamentos (0)</button>
+            <button class="button" type="button" id="tabConfirmed" role="tab" aria-selected="true">Quem vai (0)</button>
+            <button class="outline-link" type="button" id="tabCancelled" role="tab" aria-selected="false">Quem cancelou (0)</button>
           </div>
           <ul class="admin-list" id="adminList"></ul>
           <div class="modal-actions">
-            <button class="outline-link" type="button" id="refreshAdminData">Atualizar nuvem</button>
-            <button class="outline-link" type="button" id="exportAdminJson">Exportar JSON</button>
-            <button class="outline-link" type="button" id="clearAdminData">Limpar dados locais</button>
+            <button class="outline-link" type="button" id="refreshAdminData">Atualizar lista</button>
+            <button class="outline-link" type="button" id="exportAdminCsv">Baixar para Excel (CSV)</button>
+            <button class="outline-link" type="button" id="clearAdminData">Limpar cópia do aparelho</button>
           </div>
         </div>
       </section>
@@ -666,11 +704,11 @@
   <div class="modal" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle" hidden>
     <div class="modal-card">
       <h2 id="cancelTitle">Cancelar presença</h2>
-      <p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Sentiremos a sua falta! Informe os dados abaixo para registrar o cancelamento.</p>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Sentiremos a sua falta! Se precisar desmarcar, preencha aqui.</p>
       <form id="cancelForm">
-        <label for="cancelName">Nome completo do responsável</label>
+        <label for="cancelName">Seu nome completo</label>
         <input id="cancelName" type="text" required>
-        <label for="cancelCount">Quantidade de pessoas canceladas</label>
+        <label for="cancelCount">Quantas pessoas vão cancelar?</label>
         <select id="cancelCount">
           <option value="1">1 pessoa</option>
           <option value="2">2 pessoas</option>
@@ -678,7 +716,7 @@
           <option value="4">4 pessoas</option>
           <option value="5">5 pessoas</option>
         </select>
-        <label for="cancelReason">Observação / motivo (opcional)</label>
+        <label for="cancelReason">Recado para os noivos (opcional)</label>
         <textarea id="cancelReason" rows="2" placeholder="Ex.: imprevisto de viagem"></textarea>
         <div class="modal-actions">
           <button class="button" type="submit">Confirmar cancelamento</button>
@@ -747,7 +785,6 @@
       giftGrid.append(card);
     });
 
-    // Armazenamento local + endpoint Google Apps Script
     const STORAGE_KEY = "casamento_vd_rsvp_v1";
     const API_URL = "COLE_AQUI_O_URL_DO_APPS_SCRIPT_EXEC";
 
@@ -813,7 +850,7 @@
               <input id="guestName_${i}" name="guestName_${i}" type="text" required placeholder="Nome do convidado ${i}">
             </div>
             <div>
-              <label for="guestAge_${i}">Idade</label>
+              <label for="guestAge_${i}">Faixa etária</label>
               <select id="guestAge_${i}" name="guestAge_${i}" required>
                 <option value="Maior de 7 anos">Maior de 7 anos</option>
                 <option value="Menor de 7 anos">Menor de 7 anos</option>
@@ -828,7 +865,6 @@
     renderGuestFields(guestCountSelect.value);
     guestCountSelect.addEventListener("change", () => renderGuestFields(guestCountSelect.value));
 
-    // Área Admin
     const adminSection = document.querySelector("#adminSection");
     const adminLoginForm = document.querySelector("#adminLoginForm");
     const adminDashboard = document.querySelector("#adminDashboard");
@@ -857,9 +893,25 @@
     const renderAdminDashboard = async (fromCloud = false) => {
       if (!adminAuthenticated) return;
       const store = fromCloud ? await loadCloudStore() : loadStore();
-      const totalPeople = store.confirmed.reduce((acc, item) => acc + (item.guests?.length || 0), 0);
-      tabConfirmed.textContent = `Presenças (${store.confirmed.length} · ${totalPeople} pes.)`;
-      tabCancelled.textContent = `Cancelamentos (${store.cancelled.length})`;
+
+      let totalPeople = 0;
+      let adults = 0;
+      let kids = 0;
+      store.confirmed.forEach((entry) => {
+        (entry.guests || []).forEach((g) => {
+          totalPeople += 1;
+          if (String(g.ageGroup).toLowerCase().includes("menor")) kids += 1;
+          else adults += 1;
+        });
+      });
+
+      document.querySelector("#sumTotalPeople").textContent = String(totalPeople);
+      document.querySelector("#sumAdults").textContent = String(adults);
+      document.querySelector("#sumKids").textContent = String(kids);
+
+      tabConfirmed.textContent = `Quem vai (${totalPeople})`;
+      const cancelledPeople = store.cancelled.reduce((acc, item) => acc + (Number(item.count) || 1), 0);
+      tabCancelled.textContent = `Quem cancelou (${cancelledPeople})`;
 
       tabConfirmed.className = activeTab === "confirmed" ? "button" : "outline-link";
       tabCancelled.className = activeTab === "cancelled" ? "button" : "outline-link";
@@ -869,7 +921,7 @@
       adminList.innerHTML = "";
       if (activeTab === "confirmed") {
         if (!store.confirmed.length) {
-          adminList.innerHTML = `<li class="admin-item">Nenhuma presença confirmada até o momento.</li>`;
+          adminList.innerHTML = `<li class="admin-item">Ainda não há presenças confirmadas.</li>`;
           return;
         }
         store.confirmed.slice().reverse().forEach((entry) => {
@@ -879,15 +931,15 @@
             .map((g) => `<li><strong>${escapeHtml(g.name)}</strong> — ${escapeHtml(g.ageGroup)}</li>`)
             .join("");
           li.innerHTML = `
-            <div><strong>${entry.guests.length} pessoa(s) confirmada(s)</strong></div>
+            <div><strong>Grupo com ${entry.guests.length} pessoa(s)</strong></div>
             <ul>${items}</ul>
-            <div class="admin-meta">Registrado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
+            <div class="admin-meta">Confirmado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
           `;
           adminList.append(li);
         });
       } else {
         if (!store.cancelled.length) {
-          adminList.innerHTML = `<li class="admin-item">Nenhum cancelamento registrado até o momento.</li>`;
+          adminList.innerHTML = `<li class="admin-item">Ainda não há cancelamentos.</li>`;
           return;
         }
         store.cancelled.slice().reverse().forEach((entry) => {
@@ -895,7 +947,7 @@
           li.className = "admin-item";
           li.innerHTML = `
             <div><strong>${escapeHtml(entry.name)}</strong> (${entry.count} pessoa(s))</div>
-            ${entry.reason ? `<div style="margin-top:4px;">Motivo: ${escapeHtml(entry.reason)}</div>` : ""}
+            ${entry.reason ? `<div style="margin-top:4px;">Recado: ${escapeHtml(entry.reason)}</div>` : ""}
             <div class="admin-meta">Cancelado em ${escapeHtml(formatDatePt(entry.createdAt))}</div>
           `;
           adminList.append(li);
@@ -920,7 +972,7 @@
         adminDashboard.hidden = false;
         renderAdminDashboard(true);
       } else {
-        adminError.textContent = "Usuário ou senha inválidos.";
+        adminError.textContent = "Nome de acesso ou senha incorretos.";
         adminError.hidden = false;
       }
     });
@@ -937,23 +989,47 @@
     tabCancelled.addEventListener("click", () => { activeTab = "cancelled"; renderAdminDashboard(false); });
     document.querySelector("#refreshAdminData").addEventListener("click", () => renderAdminDashboard(true));
 
-    document.querySelector("#exportAdminJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(loadStore(), null, 2)], { type: "application/json" });
+    const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    document.querySelector("#exportAdminCsv").addEventListener("click", () => {
+      const store = loadStore();
+      const lines = ["Status;Nome;Faixa etaria;Quantidade;Recado;Data"];
+      store.confirmed.forEach((entry) => {
+        (entry.guests || []).forEach((g) => {
+          lines.push([
+            "Confirmado",
+            csvCell(g.name),
+            csvCell(g.ageGroup),
+            1,
+            "",
+            csvCell(formatDatePt(entry.createdAt))
+          ].join(";"));
+        });
+      });
+      store.cancelled.forEach((entry) => {
+        lines.push([
+          "Cancelado",
+          csvCell(entry.name),
+          "",
+          entry.count || 1,
+          csvCell(entry.reason || ""),
+          csvCell(formatDatePt(entry.createdAt))
+        ].join(";"));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "presencas-victor-danieli.json";
+      a.download = "lista-casamento-victor-danieli.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
 
     document.querySelector("#clearAdminData").addEventListener("click", () => {
-      if (!confirm("Deseja apagar todas as presenças e cancelamentos salvos neste navegador?")) return;
+      if (!confirm("Deseja apagar a cópia salva apenas neste aparelho?")) return;
       saveStore({ confirmed: [], cancelled: [] });
       renderAdminDashboard(false);
     });
 
-    // Abertura / fechamento dos modais
     document.querySelectorAll("[data-open-rsvp]").forEach((b) => b.addEventListener("click", () => {
       rsvpModal.hidden = false;
       document.querySelector("#rsvpFeedback").hidden = true;
@@ -971,7 +1047,6 @@
       rsvpModal.hidden = false;
     });
 
-    // Envio de confirmação de presença
     document.querySelector("#rsvpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const qty = Math.min(5, Math.max(1, Number(guestCountSelect.value) || 1));
@@ -1003,7 +1078,6 @@
       if (adminAuthenticated) renderAdminDashboard(false);
     });
 
-    // Envio de cancelamento de presença
     document.querySelector("#cancelForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.querySelector("#cancelName").value.trim();
