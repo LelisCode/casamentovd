@@ -359,6 +359,32 @@
       .countdown-label { font-size: clamp(.46rem, 1.45vw, .6rem); }
       .countdown-verse p { font-size: clamp(1.48rem, 6.4vw, 2.25rem); }
       .admin-summary { grid-template-columns: 1fr; }
+
+      .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-left: 16px;
+        padding-right: 0;
+        text-align: center;
+      }
+      .contact > .outline-link,
+      .contact > .button,
+      .contact .outline-link,
+      .contact .button,
+      footer .outline-link,
+      footer .button {
+        align-self: flex-end;
+        margin-left: auto;
+        margin-right: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      footer {
+        text-align: center;
+        padding-left: 16px;
+        padding-right: 0;
+      }
     }
   </style>
 </head>
@@ -587,9 +613,11 @@
     });
     document.querySelector("#closePayment").addEventListener("click", () => { paymentModal.hidden = true; });
 
-    const STORAGE_KEY = "casamento_vd_rsvp_v5";
-    const API_URL = "https://script.google.com/macros/s/AKfycbyrbHCql9Yjn6Bdv7_ccO8gg1nE0kU1Mz9gx2GpRzgBdRv-IuO3dI8MPS66iyI4Pm4R/exec";
-    const ADMIN_USERS = ["danieli lelis", "vitor leandro"];
+    const STORAGE_KEY = "casamento_vd_rsvp_v9";
+    const SPREADSHEET_ID = "1VgYykZQFnV-IN8ceYXJkdPAwH6_IPhrVq4tdBT7nKto";
+    const SCRIPT_LIBRARY_ID = "1I1mTP8pY_8hsvIlQXTJldcukEh9gQ9zra1kSHQBQz-90ntWwNa1XufQf";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzQKIS_G67kUfg7K-_oqB7PxNfJxuwwY0pmGAOKpIB1eduJ8Xmb_a5dv_zKJteV-SS-/exec";
+    const ADMIN_USERS = ["danieli lelis", "victor leandro"];
     const ADMIN_PASS = "D@ni55cssmile22";
 
     const normalizeName = (str) => String(str || "")
@@ -679,7 +707,11 @@
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(body)
+          body: JSON.stringify({
+            spreadsheetId: SPREADSHEET_ID,
+            scriptLibraryId: SCRIPT_LIBRARY_ID,
+            ...body
+          })
         });
       } catch (_) {}
     }
@@ -687,8 +719,13 @@
     async function loadCloudStore() {
       if (!API_URL || API_URL.startsWith("COLE_AQUI")) return loadStore();
       try {
-        const res = await fetch(`${API_URL}?action=list`, { cache: "no-store" });
-        const data = await res.json();
+        const url = `${API_URL}?action=list&spreadsheetId=${encodeURIComponent(SPREADSHEET_ID)}&scriptLibraryId=${encodeURIComponent(SCRIPT_LIBRARY_ID)}`;
+        const res = await fetch(url, { cache: "no-store", redirect: "follow" });
+        const text = await res.text();
+        if (!text.trim().startsWith("{")) {
+          return loadStore();
+        }
+        const data = JSON.parse(text);
         let store = {
           confirmed: Array.isArray(data.confirmed) ? data.confirmed : [],
           cancelled: Array.isArray(data.cancelled) ? data.cancelled : []
@@ -754,6 +791,194 @@
     const adminList = document.querySelector("#adminList");
     let adminAuthenticated = false;
     let activeTab = "confirmed";
+
+    document.querySelector("#toggleAdminSection").addEventListener("click", () => {
+      adminSection.hidden = !adminSection.hidden;
+    });
+    const formatDatePt = (iso) => {
+      try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); }
+      catch (_) { return iso; }
+    };
+    const escapeHtml = (str) => String(str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const renderAdminDashboard = async (fromCloud = false) => {
+      if (!adminAuthenticated) return;
+      const store = fromCloud ? await loadCloudStore() : loadStore();
+      let totalPeople = 0;
+      store.confirmed.forEach((entry) => {
+        totalPeople += (entry.guests || []).length;
+      });
+      const cancelledPeople = store.cancelled.reduce((acc, item) => acc + (Number(item.count) || 1), 0);
+      document.querySelector("#sumTotalPeople").textContent = String(totalPeople);
+      document.querySelector("#sumCancelledPeople").textContent = String(cancelledPeople);
+      tabConfirmed.textContent = `Quem vai (${totalPeople})`;
+      tabCancelled.textContent = `Quem cancelou (${cancelledPeople})`;
+      const isConfirmed = activeTab === "confirmed";
+      tabConfirmed.className = isConfirmed ? "button" : "outline-link";
+      tabCancelled.className = !isConfirmed ? "button" : "outline-link";
+      tabConfirmed.setAttribute("aria-selected", String(isConfirmed));
+      tabCancelled.setAttribute("aria-selected", String(!isConfirmed));
+      adminList.innerHTML = "";
+      if (isConfirmed) {
+        if (!store.confirmed.length) {
+          adminList.innerHTML = `<li class="admin-item">Nenhuma presença confirmada ainda.</li>`;
+          return;
+        }
+        store.confirmed.forEach((entry) => {
+          const guests = Array.isArray(entry.guests) ? entry.guests : [];
+          const li = document.createElement("li");
+          li.className = "admin-item";
+          li.innerHTML = `
+            <strong>${guests.length} pessoa(s)</strong>
+            <ul>${guests.map((g) => `<li>${escapeHtml(g.name || "")}</li>`).join("")}</ul>
+            <div class="admin-meta">${escapeHtml(formatDatePt(entry.createdAt || ""))}</div>
+          `;
+          adminList.append(li);
+        });
+      } else {
+        if (!store.cancelled.length) {
+          adminList.innerHTML = `<li class="admin-item">Nenhum cancelamento registrado.</li>`;
+          return;
+        }
+        store.cancelled.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "admin-item";
+          li.innerHTML = `
+            <strong>${escapeHtml(item.name || "")}</strong> (${Number(item.count) || 1} pessoa(s))
+            ${item.reason ? `<div>Motivo: ${escapeHtml(item.reason)}</div>` : ""}
+            <div class="admin-meta">${escapeHtml(formatDatePt(item.createdAt || ""))}</div>
+          `;
+          adminList.append(li);
+        });
+      }
+    };
+    adminLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = normalizeName(document.querySelector("#adminUser").value);
+      const pass = document.querySelector("#adminPass").value;
+      if (ADMIN_USERS.includes(user) && pass === ADMIN_PASS) {
+        adminAuthenticated = true;
+        adminError.hidden = true;
+        adminDashboard.hidden = false;
+        adminLogout.hidden = false;
+        await renderAdminDashboard(true);
+      } else {
+        adminError.textContent = "Usuário ou senha inválidos.";
+        adminError.hidden = false;
+      }
+    });
+    adminLogout.addEventListener("click", () => {
+      adminAuthenticated = false;
+      adminDashboard.hidden = true;
+      adminLogout.hidden = true;
+      adminLoginForm.reset();
+    });
+    tabConfirmed.addEventListener("click", () => { activeTab = "confirmed"; renderAdminDashboard(false); });
+    tabCancelled.addEventListener("click", () => { activeTab = "cancelled"; renderAdminDashboard(false); });
+    document.querySelector("#refreshAdminData").addEventListener("click", () => renderAdminDashboard(true));
+    document.querySelector("#exportAdminCsv").addEventListener("click", () => {
+      const store = loadStore();
+      const rows = [["Status", "Data", "Nome completo", "Quantidade", "Motivo"]];
+      store.confirmed.forEach((entry) => {
+        (entry.guests || []).forEach((g) => {
+          rows.push(["Confirmado", entry.createdAt || "", g.name || "", "1", ""]);
+        });
+      });
+      store.cancelled.forEach((item) => {
+        rows.push(["Cancelado", item.createdAt || "", item.name || "", String(item.count || 1), item.reason || ""]);
+      });
+      const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lista-casamento-victor-danieli.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.querySelector("#rsvpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const qty = Math.min(7, Math.max(1, Number(guestCountSelect.value) || 1));
+        const store = loadStore();
+        const existingNames = getConfirmedNameSet(store);
+        const batchNames = new Set();
+        const guests = [];
+        const duplicates = [];
+        for (let i = 1; i <= qty; i++) {
+          const rawName = document.querySelector(`#guestName_${i}`).value.replace(/\s+/g, " ").trim();
+          const norm = normalizeName(rawName);
+          if (!norm) continue;
+          if (existingNames.has(norm) || batchNames.has(norm)) {
+            duplicates.push(rawName);
+            continue;
+          }
+          batchNames.add(norm);
+          guests.push({ name: rawName, ageGroup: "Maior de 7 anos" });
+        }
+        const fb = document.querySelector("#rsvpFeedback");
+        if (guests.length === 0) {
+          fb.textContent = "Este(s) nome(s) já estão confirmados na lista (maiúsculas/minúsculas não diferenciam).";
+          fb.classList.add("feedback-msg--error");
+          fb.hidden = false;
+          return;
+        }
+        const entry = { createdAt: new Date().toISOString(), guests };
+        store.confirmed.push(entry);
+        saveStore(store);
+        await syncToCloud({ action: "confirm", ...entry });
+        fb.classList.remove("feedback-msg--error");
+        fb.textContent = duplicates.length
+          ? `Presença confirmada! Ignoramos duplicata(s): ${duplicates.join(", ")}.`
+          : "Presença confirmada com sucesso!";
+        fb.hidden = false;
+        e.target.reset();
+        renderGuestFields(1);
+        if (adminAuthenticated) renderAdminDashboard(false);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+    document.querySelector("#cancelForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const name = document.querySelector("#cancelName").value.replace(/\s+/g, " ").trim();
+        const count = Math.min(7, Math.max(1, Number(document.querySelector("#cancelCount").value) || 1));
+        const reason = document.querySelector("#cancelReason").value.trim();
+        const item = { createdAt: new Date().toISOString(), name, count, reason };
+        let store = loadStore();
+        store = removeCancelledFromConfirmed(store, name);
+        const norm = normalizeName(name);
+        const alreadyCancelled = (store.cancelled || []).some((c) => normalizeName(c?.name) === norm);
+        if (!alreadyCancelled) {
+          store.cancelled.push(item);
+        }
+        saveStore(store);
+        await syncToCloud({ action: "cancel", ...item });
+        const fb = document.querySelector("#cancelFeedback");
+        fb.classList.remove("feedback-msg--error");
+        fb.textContent = "Cancelamento registrado.";
+        fb.hidden = false;
+        e.target.reset();
+        if (adminAuthenticated) renderAdminDashboard(false);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+    const musicToggle = document.querySelector("#musicToggle");
+    let audioCtx = null;
+    musicToggle.addEventListener("click", () => {
+      const playing = musicToggle.getAttribute("aria-pressed") === "true";
+      musicToggle.setAttribute("aria-pressed", String(!playing));
+      musicToggle.setAttribute("aria-label", !playing ? "Pausar música" : "Tocar música");
+      if (!playing && !audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    });
   </script>
 </body>
 </html>
